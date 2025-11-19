@@ -2,7 +2,8 @@ visionline/
 faps
 storage/
 jammy-server-cloudimg-amd64.img
-serve/
+serve/*
+!serve/README.md
 __pycache__/
 .gradio/
 flagged/
