@@ -1,4 +1,13 @@
+import argparse
 import os
+os.environ.setdefault("RAY_TRAIN_V2_ENABLED", "0")
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 import torch
 from torch.nn import CrossEntropyLoss, Linear
 from torch.optim import Adam, SGD
@@ -9,7 +18,7 @@ from torchvision import transforms
 #from PIL import Image
 import pandas as pd
 from ray import train, tune, data, air
-from ray.tune import Tuner, TuneConfig
+from ray.tune import Tuner, TuneConfig, RunConfig
 from ray.train import ScalingConfig
 from ray.train.torch import TorchTrainer
 from ray.data import DataContext
@@ -18,12 +27,8 @@ from torchvision.models import resnet18
 from ray.train import FailureConfig
 
 from ray.train import Checkpoint
-
-from ray.tune import Tuner
-from ray.tune import TuneConfig
-from ray.air.config import RunConfig
-from ray.air.config import ScalingConfig
 from ray.air.config import CheckpointConfig
+from utils.dataset_cli import add_dataset_args, resolve_dataset_paths
 
 #from ray.train.torch import TorchPredictor
 #from ray.train.batch_predictor import BatchPredictor
@@ -35,6 +40,38 @@ import tempfile
 #logging.basicConfig(level=logging.DEBUG)
 
 
+parser = argparse.ArgumentParser(description="Ray Train + Tune workflow")
+add_dataset_args(parser, include_checkpoint=True)
+parser.add_argument(
+    "--num-workers",
+    type=int,
+    default=int(os.environ.get("RAY_NUM_WORKERS", 1)),
+    help="Number of Ray Train workers (default: 1 or RAY_NUM_WORKERS).",
+)
+parser.add_argument(
+    "--use-gpu",
+    action=argparse.BooleanOptionalAction,
+    default=None,
+    help="Enable or disable GPU usage explicitly (default: auto-detect).",
+)
+args = parser.parse_args()
+paths = resolve_dataset_paths(args)
+DATA_ROOT = paths.data_root
+STORAGE_ROOT = paths.storage_root
+CHECKPOINT_EXPORT = paths.checkpoint_dir
+
+
+def _env_bool(name: str):
+    value = os.environ.get(name)
+    if value is None:
+        return None
+    if value.lower() in {"1", "true", "yes", "on"}:
+        return True
+    if value.lower() in {"0", "false", "no", "off"}:
+        return False
+    return None
+LABELS_CSV = DATA_ROOT / "labels.csv"
+VISIONLINE_DIR = DATA_ROOT / "visionline"
 
 
 context = DataContext.get_current()
@@ -58,7 +95,7 @@ def transform_image(row: Dict[str, Any]) -> Dict[str, Any]:
     return row
 
 # Step 3: Load labels.csv using pandas and convert it to a dictionary
-labels_df = pd.read_csv("/srv/nfs/kube-ray/labels.csv")
+labels_df = pd.read_csv(LABELS_CSV)
 #print(labels_df.columns)  # Print column names to verify them
 
 # Use 'Class' as the label column, as found in the CSV file
@@ -81,7 +118,7 @@ def filter_numerical_columns(row: Dict[str, Any]) -> Dict[str, torch.Tensor]:
     # Only keep numerical columns that are needed for training
     return {key: row[key] for key in ["tensor", "label"]}
 
-processed_image_ds = ray.data.read_images("/srv/nfs/kube-ray/visionline", mode="RGB", include_paths=True)\
+processed_image_ds = ray.data.read_images(str(VISIONLINE_DIR), mode="RGB", include_paths=True)\
     .map(transform_image)\
     .map(parse_filename)\
     .map(add_label)\
@@ -248,8 +285,25 @@ train_dataset, test_dataset = processed_image_ds.train_test_split(test_size=0.25
 
 # [4] Define the training configuration.
 total_batch_size = 32
-num_workers = 2
-use_gpu = True
+num_workers = max(1, args.num_workers)
+env_gpu = _env_bool("RAY_USE_GPU")
+if args.use_gpu is not None:
+    use_gpu = args.use_gpu
+elif env_gpu is not None:
+    use_gpu = env_gpu
+else:
+    use_gpu = torch.cuda.is_available()
+available_gpus = torch.cuda.device_count() if torch.cuda.is_available() else 0
+if use_gpu and available_gpus == 0:
+    print("[WARN] GPU usage requested but no CUDA devices detected; falling back to CPU.")
+    use_gpu = False
+if use_gpu and available_gpus and num_workers > available_gpus:
+    print(
+        f"[WARN] Requested {num_workers} GPU workers but only {available_gpus} GPUs are visible. "
+        f"Capping to {available_gpus}."
+    )
+    num_workers = max(1, available_gpus)
+batch_size_per_worker = max(1, total_batch_size // num_workers)
 
 #train_config = {
     #"lr": 1e-5,
@@ -261,7 +315,7 @@ use_gpu = True
 train_config = {
     "lr": 1e-5,  # Learning rate range for tuning
     "epochs": 12,                       # Fixed number of epochs
-    "batch_size_per_worker": total_batch_size // num_workers,        # Batch size for each worker
+    "batch_size_per_worker": batch_size_per_worker,        # Batch size for each worker
 }
 
 from ray.tune.schedulers import ASHAScheduler
@@ -287,7 +341,7 @@ trainer = TorchTrainer(
         num_workers=num_workers,
         use_gpu=use_gpu
     ),
-    #run_config=ray.train.RunConfig(
+    #run_config=RunConfig(
         #storage_path="/srv/nfs/kube-ray",
         #name="storage",
         #sync_config=ray.train.SyncConfig(sync_artifacts=True),
@@ -302,7 +356,7 @@ tuner = Tuner(trainer,
                 #"batch_size": tune.choice([32, 64, 128]),
                 "optimizer": tune.choice(["Adam", "sgd"]),#adam
                 "epochs": tune.choice([10, 18, 20]),#20
-                "batch_size_per_worker": total_batch_size // num_workers,
+                "batch_size_per_worker": batch_size_per_worker,
             }
         },
         # specific tune metrics to collect and checkpoint
@@ -327,7 +381,7 @@ results = tuner.fit()
 best_checkpoint = results.get_best_result(metric="train_loss", mode="min").checkpoint
 print(best_checkpoint)
 
-best_checkpoint.to_directory("/srv/nfs/kube-ray/storage/best-checkpoints")
+best_checkpoint.to_directory(str(CHECKPOINT_EXPORT))
 #results = trainer.fit()
 
 # Load the best checkpoint

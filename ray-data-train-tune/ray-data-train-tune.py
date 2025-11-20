@@ -1,4 +1,13 @@
+import argparse
 import os
+os.environ.setdefault("RAY_TRAIN_V2_ENABLED", "0")
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 import torch
 from torch.nn import CrossEntropyLoss, Linear
 from torch.optim import Adam
@@ -10,7 +19,7 @@ from PIL import Image
 import pandas as pd
 import ray
 from ray import train, tune
-from ray.tune import Tuner, TuneConfig
+from ray.tune import Tuner, TuneConfig, RunConfig
 from ray.train import ScalingConfig
 from ray.train.torch import TorchTrainer
 from ray.data import DataContext
@@ -21,28 +30,54 @@ from ray.train import FailureConfig
 #import logging
 import tempfile
 #logging.basicConfig(level=logging.DEBUG)
-import os
 import shutil
+from utils.dataset_cli import add_dataset_args, resolve_dataset_paths
 
-# Define the root directory and the directory to keep
-root_directory = "/srv/nfs/kube-ray/storage"
-keep_directory = os.path.join(root_directory, "checkpoints")
 
-# Iterate through the contents of the root directory
-for item in os.listdir(root_directory):
-    item_path = os.path.join(root_directory, item)
-    
-    # Skip the "checkpoints" directory
-    if item_path == keep_directory:
+parser = argparse.ArgumentParser(description="Ray Data + Tune pipeline")
+add_dataset_args(parser, include_keep_dir=True)
+parser.add_argument(
+    "--num-workers",
+    type=int,
+    default=int(os.environ.get("RAY_NUM_WORKERS", 1)),
+    help="Number of Ray Train workers (default: 1 or RAY_NUM_WORKERS).",
+)
+parser.add_argument(
+    "--use-gpu",
+    action=argparse.BooleanOptionalAction,
+    default=None,
+    help="Enable or disable GPU usage explicitly (default: auto-detect).",
+)
+args = parser.parse_args()
+paths = resolve_dataset_paths(args)
+DATA_ROOT = paths.data_root
+STORAGE_ROOT = paths.storage_root
+KEEP_DIRECTORY = paths.keep_dir
+DATA_ROOT.mkdir(parents=True, exist_ok=True)
+
+
+def _env_bool(name: str):
+    value = os.environ.get(name)
+    if value is None:
+        return None
+    if value.lower() in {"1", "true", "yes", "on"}:
+        return True
+    if value.lower() in {"0", "false", "no", "off"}:
+        return False
+    return None
+
+# Clean storage root but keep checkpoints folder
+for item in STORAGE_ROOT.iterdir():
+    if item == KEEP_DIRECTORY:
         continue
-    
-    # Delete files and folders
-    if os.path.isfile(item_path) or os.path.islink(item_path):
-        os.remove(item_path)  # Remove the file or link
-    elif os.path.isdir(item_path):
-        shutil.rmtree(item_path)  # Remove the entire directory
+    if item.is_file() or item.is_symlink():
+        item.unlink()
+    elif item.is_dir():
+        shutil.rmtree(item)
+print(f"Clean up completed, only '{KEEP_DIRECTORY}' is retained.")
 
-print("Clean up completed, only 'checkpoints' folder is retained.")
+LABELS_CSV = DATA_ROOT / "labels.csv"
+VISIONLINE_DIR = DATA_ROOT / "visionline"
 
 context = DataContext.get_current()
 context.verbose_stats_logs = True
@@ -65,7 +100,7 @@ def transform_image(row: Dict[str, Any]) -> Dict[str, Any]:
     return row
 
 # Step 3: Load labels.csv using pandas and convert it to a dictionary
-labels_df = pd.read_csv("/srv/nfs/kube-ray/labels.csv")
+labels_df = pd.read_csv(LABELS_CSV)
 #print(labels_df.columns)  # Print column names to verify them
 
 # Use 'Class' as the label column, as found in the CSV file
@@ -88,7 +123,7 @@ def filter_numerical_columns(row: Dict[str, Any]) -> Dict[str, torch.Tensor]:
     # Only keep numerical columns that are needed for training
     return {key: row[key] for key in ["tensor", "label"]}
 
-processed_image_ds = ray.data.read_images("/srv/nfs/kube-ray/visionline", mode="RGB", include_paths=True)\
+processed_image_ds = ray.data.read_images(str(VISIONLINE_DIR), mode="RGB", include_paths=True)\
     .map(transform_image)\
     .map(parse_filename)\
     .map(add_label)\
@@ -210,8 +245,15 @@ train_dataset, test_dataset = processed_image_ds.train_test_split(test_size=0.25
 
 # [4] Define the training configuration.
 total_batch_size = 16
-num_workers = 2
-use_gpu = True
+num_workers = max(1, args.num_workers)
+batch_size_per_worker = max(1, total_batch_size // num_workers)
+env_gpu = _env_bool("RAY_USE_GPU")
+if args.use_gpu is not None:
+    use_gpu = args.use_gpu
+elif env_gpu is not None:
+    use_gpu = env_gpu
+else:
+    use_gpu = torch.cuda.is_available()
 
 #train_config = {
     #"lr": 1e-5,
@@ -223,7 +265,7 @@ use_gpu = True
 train_config = {
     "lr": tune.loguniform(1e-5, 1e-1),  # Learning rate range for tuning
     "epochs": 12,                       # Fixed number of epochs
-    "batch_size_per_worker": 16,        # Batch size for each worker
+    "batch_size_per_worker": batch_size_per_worker,        # Batch size for each worker
 }
 
 # [5] Launch distributed training job.
@@ -234,10 +276,9 @@ trainer = TorchTrainer(
         num_workers=num_workers,
         use_gpu=use_gpu
     ),
-    run_config=ray.train.RunConfig(
-        storage_path="/srv/nfs/kube-ray",
+    run_config=RunConfig(
+        storage_path=str(STORAGE_ROOT),
         name="storage",
-        sync_config=ray.train.SyncConfig(sync_artifacts=True),
     ),
 )
 
@@ -249,7 +290,7 @@ tuner = Tuner(
     param_space={
             "train_loop_config": {
                 "lr": tune.loguniform(1e-5, 1e-1), #tune.grid_search([0.001, 0.01, 0.05, 0.1]),
-                "batch_size_per_worker": total_batch_size // num_workers,
+                "batch_size_per_worker": batch_size_per_worker,
                 "epochs": 10,
             }
         },  

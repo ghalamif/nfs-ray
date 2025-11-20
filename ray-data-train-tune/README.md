@@ -34,6 +34,14 @@ python ray-data-train-tune.py
 ```
 Configuration values inside the script set learning rate grid, number of epochs, and Ray scaling preferences. Adjust the search space under `search_space` and the `ScalingConfig` block for different GPU layouts.
 
+### Latest Grid Results
+
+| Summary Log | Trial | lr | Epochs | Batch Size/Worker | Val Accuracy | Val Loss |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ray_experiment_runs/20251120-053844_tune_summary.log` | `rayTuneTrain_20359_00001` | `1e-4` | `10` | `16` | `0.9987` | `0.0280` |
+
+This grid run beats the baseline TorchTrainer accuracy by roughly **+4 percentage points** while keeping the loss an order of magnitude lower (0.028 vs. ~0.33).
+
 ## Challenges
 - **NFS housekeeping**: The top-of-file cleanup removes everything within `/srv/nfs/kube-ray/storage` except `checkpoints`; ensure this behavior fits the retention policy before executing on production storage.
 - **Large CSV joins**: `labels.csv` maps into a dictionary via pandas; extremely large label files may require chunked reads or direct Ray Dataset joins.

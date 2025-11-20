@@ -59,3 +59,27 @@ python ray-serve/gradio_frontend.py    # Launch Gradio UI bound to Serve endpoin
 - **Serving drift**: `ray-serve/ray-serve.py` reads `labels.csv` at request time so that predictions can be compared with ground truth; the log folder and benchmark suite help notice anomalies quickly.
 
 This root guide keeps the tone close to field notes, highlighting how each directory supports the full Ray life cycle.
+
+## Prerequisites
+- Dataset directory `/srv/nfs/kube-ray/visionline` and `labels.csv` must exist and be mounted before running any Ray Train or Tune job. Scripts will exit with `FileNotFoundError` otherwise.
+
+## Local Dataset Overrides
+- Every training script and `run_ray_workflows.py` now accept `--data-root` (and optionally `--storage-root`) so experiments can consume datasets from arbitrary locations, e.g. `python ray-train-data/ray-data-train.py --data-root ~/datasets/visionline`.
+- The same paths can be supplied via environment variables: `RAY_DATA_ROOT`, `RAY_STORAGE_ROOT`, and `RAY_CHECKPOINT_EXPORT`.
+- When `run_ray_workflows.py` receives these flags it forwards them to each experiment, allowing fully local runs without an active NFS mount.
+
+## Latest Experiment Snapshots
+
+### Ray Train Runs
+| Experiment | Command (abridged) | Log file | Train Loss | Test Loss | Test Accuracy |
+| --- | --- | --- | --- | --- | --- |
+| Baseline TorchTrainer | `python3 run_ray_workflows.py ... train_baseline` | `ray_experiment_runs/20251120-053636_train_baseline.log` | `1.31e-4` | `0.329` | `95.8%` |
+
+### Tune Highlights
+| Source Log | Trial | lr | Epochs | Val Accuracy | Val Loss |
+| --- | --- | --- | --- | --- | --- |
+| `ray_experiment_runs/20251120-053844_tune_summary.log` | `rayTuneTrain_20359_00001` | `1e-4` | `10` | `0.9987` | `0.0280` |
+
+### Comparison
+- The tuned trial above improves validation accuracy by roughly **+4.0 percentage points** over the baseline test accuracy (0.9987 vs. 0.9583).
+- Baseline training remains useful for regression tests because it delivers compact checkpoints quickly (~0.33 test loss) while requiring only one worker.

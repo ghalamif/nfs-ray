@@ -1,4 +1,12 @@
+import argparse
 import os
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 import torch
 from torch.nn import CrossEntropyLoss, Linear
 from torch.optim import Adam
@@ -16,7 +24,7 @@ from ray.data import DataContext
 import ray.train.torch
 from torchvision.models import resnet18
 from ray.train import FailureConfig
-
+from utils.dataset_cli import add_dataset_args, resolve_dataset_paths
 
 
 #import logging
@@ -24,6 +32,37 @@ import tempfile
 #logging.basicConfig(level=logging.DEBUG)
 
 
+parser = argparse.ArgumentParser(description="Ray Data training pipeline")
+add_dataset_args(parser)
+parser.add_argument(
+    "--num-workers",
+    type=int,
+    default=int(os.environ.get("RAY_NUM_WORKERS", 1)),
+    help="Number of Ray Train workers (default: 1 or RAY_NUM_WORKERS).",
+)
+parser.add_argument(
+    "--use-gpu",
+    action=argparse.BooleanOptionalAction,
+    default=None,
+    help="Enable or disable GPU usage explicitly (default: auto-detect).",
+)
+args = parser.parse_args()
+paths = resolve_dataset_paths(args)
+DATA_ROOT = paths.data_root
+STORAGE_ROOT = paths.storage_root
+
+
+def _env_bool(name: str):
+    value = os.environ.get(name)
+    if value is None:
+        return None
+    if value.lower() in {"1", "true", "yes", "on"}:
+        return True
+    if value.lower() in {"0", "false", "no", "off"}:
+        return False
+    return None
+LABELS_CSV = DATA_ROOT / "labels.csv"
+VISIONLINE_DIR = DATA_ROOT / "visionline"
 
 
 context = DataContext.get_current()
@@ -47,7 +86,7 @@ def transform_image(row: Dict[str, Any]) -> Dict[str, Any]:
     return row
 
 # Step 3: Load labels.csv using pandas and convert it to a dictionary
-labels_df = pd.read_csv("/srv/nfs/kube-ray/labels.csv")
+labels_df = pd.read_csv(LABELS_CSV)
 #print(labels_df.columns)  # Print column names to verify them
 
 # Use 'Class' as the label column, as found in the CSV file
@@ -70,7 +109,7 @@ def filter_numerical_columns(row: Dict[str, Any]) -> Dict[str, torch.Tensor]:
     # Only keep numerical columns that are needed for training
     return {key: row[key] for key in ["tensor", "label"]}
 
-processed_image_ds = ray.data.read_images("/srv/nfs/kube-ray/visionline", mode="RGB", include_paths=True)\
+processed_image_ds = ray.data.read_images(str(VISIONLINE_DIR), mode="RGB", include_paths=True)\
     .map(transform_image)\
     .map(parse_filename)\
     .map(add_label)\
@@ -214,8 +253,25 @@ train_dataset, test_dataset = processed_image_ds.train_test_split(test_size=0.25
 
 # [4] Define the training configuration.
 total_batch_size = 16
-num_workers = 2
-use_gpu = True
+num_workers = max(1, args.num_workers)
+env_gpu = _env_bool("RAY_USE_GPU")
+if args.use_gpu is not None:
+    use_gpu = args.use_gpu
+elif env_gpu is not None:
+    use_gpu = env_gpu
+else:
+    use_gpu = torch.cuda.is_available()
+available_gpus = torch.cuda.device_count() if torch.cuda.is_available() else 0
+if use_gpu and available_gpus == 0:
+    print("[WARN] GPU usage requested but no CUDA devices detected; falling back to CPU.")
+    use_gpu = False
+if use_gpu and available_gpus and num_workers > available_gpus:
+    print(
+        f"[WARN] Requested {num_workers} GPU workers but only {available_gpus} GPUs are visible. "
+        f"Capping to {available_gpus}."
+    )
+    num_workers = max(1, available_gpus)
+batch_size_per_worker = max(1, total_batch_size // num_workers)
 
 #train_config = {
     #"lr": 1e-5,
@@ -227,7 +283,7 @@ use_gpu = True
 train_config = {
     "lr": 0.0005,  # Learning rate range for tuning
     "epochs": 20,                       # Fixed number of epochs
-    "batch_size_per_worker": total_batch_size // num_workers,        # Batch size for each worker
+    "batch_size_per_worker": batch_size_per_worker,        # Batch size for each worker
 }
 
 # [5] Launch distributed training job.
@@ -240,9 +296,8 @@ trainer = TorchTrainer(
         use_gpu=use_gpu
     ),
     run_config=ray.train.RunConfig(
-        storage_path="/srv/nfs/kube-ray",
+        storage_path=str(STORAGE_ROOT),
         name="storage",
-        sync_config=ray.train.SyncConfig(sync_artifacts=True),
     ),
 )
 
