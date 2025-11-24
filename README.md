@@ -47,10 +47,38 @@ Support scripts such as `train.py`, `trainnew.py`, and `ray-data.py` provide qui
 python ray-data.py                     # Standalone data preparation sample
 python ray-data-train-tune/ray-data-train-tune.py
 python ray-train-data/ray-data-train.py
+python ray-train-data/ray-data-train-optimized-overhead.py
 python ray-train-data/train-test.py
 python ray-serve/ray-serve.py          # Deploy inference service
 python ray-serve/gradio_frontend.py    # Launch Gradio UI bound to Serve endpoint
 ```
+
+## Running the Training Pipelines
+- **Decide on storage**: all training scripts need `labels.csv` plus the `visionline/` tree under `--data-root` (defaults to `/srv/nfs/kube-ray`). Checkpoints are written to `<data-root>/storage` unless you override `--storage-root`.
+- **Choose worker count**: pass `--num-workers N` (or export `RAY_NUM_WORKERS`) and optionally use `--use-gpu/--no-use-gpu`. When `RAY_ADDRESS` is set the scripts attach to that Ray cluster; otherwise a local runtime is bootstrapped.
+
+### Optimized Ray Data trainer
+```bash
+python ray-train-data/ray-data-train-optimized-overhead.py \
+  --data-root /srv/nfs/kube-ray \
+  --storage-root /srv/nfs/kube-ray/storage \
+  --num-workers 4 \
+  --use-gpu
+```
+- Uses cached and augmented Ray Datasets plus AMP to minimize per-epoch overhead while reporting both train/test metrics.
+- Storage contains trial checkpoints under `storage/`; export `RAY_STORAGE_ROOT` or pass `--storage-root` to keep them elsewhere (e.g., a faster NVMe path when experimenting locally).
+
+### Tuning-oriented trainer with checkpoint pruning
+```bash
+python ray-data-train-tune/ray-data-train-tune.py \
+  --data-root /srv/nfs/kube-ray \
+  --storage-root /srv/nfs/kube-ray/storage \
+  --keep-dir checkpoints \
+  --num-workers 4 \
+  --use-gpu
+```
+- Cleans every directory inside `--storage-root` except the chosen `--keep-dir` so make sure it points at a folder that is safe to preserve (defaults to `checkpoints`).
+- Tune schedules multiple trials with the same dataset pipeline, exporting the best checkpoints to `<storage-root>/<keep-dir>` unless `RAY_CHECKPOINT_KEEP` changes it.
 
 ## Challenges and Responses
 - **Shared storage contention**: Use the cleanup logic at the top of `ray-data-train-tune.py` to prune checkpoint folders, then rely on the NFS mount plus PVC definitions inside `k8s/NFS` to sustain throughput.

@@ -1,6 +1,7 @@
 import argparse
 import os
 os.environ.setdefault("RAY_TRAIN_V2_ENABLED", "0")
+import subprocess
 import sys
 from pathlib import Path
 
@@ -11,7 +12,7 @@ if str(REPO_ROOT) not in sys.path:
 import torch
 from torch.nn import CrossEntropyLoss, Linear
 from torch.optim import Adam
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 from torch.amp import GradScaler
 import numpy as np
 from torchvision import transforms
@@ -66,7 +67,64 @@ def _env_bool(name: str):
         return False
     return None
 
-# Clean storage root but keep checkpoints folder
+
+def ensure_ray_connection():
+    if ray.is_initialized():
+        return
+    ray_address = os.environ.get("RAY_ADDRESS", "auto")
+    try:
+        ray.init(address=ray_address, ignore_reinit_error=True)
+    except Exception as exc:   
+        print(
+            f"[WARN] Unable to auto-connect to Ray cluster via '{ray_address}': {exc}. "
+            "Starting a local Ray runtime."
+        )
+        ray.init(ignore_reinit_error=True)
+
+
+def get_visible_gpu_count() -> int:
+    ensure_ray_connection()
+    try:
+        resources = ray.cluster_resources()
+    except Exception as exc:   
+        print(f"[WARN] Unable to query Ray cluster resources: {exc}")
+        resources = None
+    if resources:
+        gpu_total = resources.get("GPU", 0)
+        try:
+            return int(gpu_total)
+        except (TypeError, ValueError):
+            return int(float(gpu_total))
+    return torch.cuda.device_count() if torch.cuda.is_available() else 0
+
+
+def _detect_primary_interface() -> Optional[str]:
+    try:
+        route = subprocess.check_output(
+            ["ip", "route", "get", "8.8.8.8"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        )
+    except Exception as exc:   
+        print(f"[WARN] Unable to inspect default route for NCCL: {exc}")
+        return None
+    tokens = route.split()
+    if "dev" in tokens:
+        idx = tokens.index("dev")
+        if idx + 1 < len(tokens):
+            return tokens[idx + 1]
+    return None
+
+
+def ensure_nccl_socket_ifname():
+    if os.environ.get("NCCL_SOCKET_IFNAME"):
+        return
+    iface = _detect_primary_interface()
+    if iface:
+        os.environ["NCCL_SOCKET_IFNAME"] = iface
+        print(f"[INFO] NCCL_SOCKET_IFNAME set to '{iface}' for distributed training.")
+
+#keep checkpoints folder
 for item in STORAGE_ROOT.iterdir():
     if item == KEEP_DIRECTORY:
         continue
@@ -82,6 +140,8 @@ VISIONLINE_DIR = DATA_ROOT / "visionline"
 context = DataContext.get_current()
 context.verbose_stats_logs = True
 ray.data.DataContext.get_current().DEFAULT_ENABLE_PROGRESS_BAR_NAME_TRUNCATION = False
+
+ensure_ray_connection()
 
 def parse_filename(row: Dict[str, Any]) -> Dict[str, Any]:
     row["filename"] = os.path.basename(row["path"])
@@ -99,14 +159,14 @@ def transform_image(row: Dict[str, Any]) -> Dict[str, Any]:
     row["image"] = transform(row["image"])
     return row
 
-# Step 3: Load labels.csv using pandas and convert it to a dictionary
+# Step 3: Load labels.csv  
 labels_df = pd.read_csv(LABELS_CSV)
-#print(labels_df.columns)  # Print column names to verify them
+#print(labels_df.columns)  
 
-# Use 'Class' as the label column, as found in the CSV file
+ 
 labels_dict = pd.Series(labels_df['Class'].values, index=labels_df['Part ID']).to_dict()
 
-# Step 4: Define a function to add labels to the dataset rows based on filename
+# Step 4: add labels to the dataset rows based on filename
 
 def add_label(row: Dict[str, Any]) -> Dict[str, Any]:
     part_id = row["filename"]
@@ -114,13 +174,13 @@ def add_label(row: Dict[str, Any]) -> Dict[str, Any]:
     return row
 
 def convert_to_torch(row: Dict[str, Any]) -> Dict[str, torch.Tensor]:
-    # Only convert the image tensor, ensure it's of type float32
+    #convert the image tensor, ensure it's of type float32
     row["tensor"] = torch.tensor(row["image"], dtype=torch.float32)
     row["label"] = torch.tensor(row["label"], dtype=torch.long)  # Convert label to tensor as well
     return row
 
 def filter_numerical_columns(row: Dict[str, Any]) -> Dict[str, torch.Tensor]:
-    # Only keep numerical columns that are needed for training
+    #keep numerical columns that are needed for training
     return {key: row[key] for key in ["tensor", "label"]}
 
 processed_image_ds = ray.data.read_images(str(VISIONLINE_DIR), mode="RGB", include_paths=True)\
@@ -131,6 +191,7 @@ processed_image_ds = ray.data.read_images(str(VISIONLINE_DIR), mode="RGB", inclu
     .map(filter_numerical_columns)
 
 def train_func(config: Dict):
+    ensure_nccl_socket_ifname()
     lr = config["lr"]
     epochs = config["epochs"]
     batch_size = config["batch_size_per_worker"]
@@ -142,7 +203,7 @@ def train_func(config: Dict):
     # Prepare and wrap your model with DistributedDataParallel
     model = ray.train.torch.prepare_model(model)
 
-    # Set up loss function and optimizer
+    #loss function and optimizer
     criterion = CrossEntropyLoss()  # Cross-entropy loss for classification
     optimizer = Adam(model.parameters(), lr=lr)
     scaler = torch.amp.GradScaler(enabled=torch.cuda.is_available())
@@ -246,7 +307,6 @@ train_dataset, test_dataset = processed_image_ds.train_test_split(test_size=0.25
 # [4] Define the training configuration.
 total_batch_size = 16
 num_workers = max(1, args.num_workers)
-batch_size_per_worker = max(1, total_batch_size // num_workers)
 env_gpu = _env_bool("RAY_USE_GPU")
 if args.use_gpu is not None:
     use_gpu = args.use_gpu
@@ -254,6 +314,17 @@ elif env_gpu is not None:
     use_gpu = env_gpu
 else:
     use_gpu = torch.cuda.is_available()
+available_gpus = get_visible_gpu_count() if use_gpu else 0
+if use_gpu and available_gpus == 0:
+    print("[WARN] GPU usage requested but Ray reports no cluster GPUs; falling back to CPU.")
+    use_gpu = False
+elif use_gpu and available_gpus and num_workers > available_gpus:
+    print(
+        f"[WARN] Requested {num_workers} GPU workers but only {available_gpus} GPUs are available in the Ray cluster. "
+        f"Capping to {available_gpus}."
+    )
+    num_workers = max(1, available_gpus)
+batch_size_per_worker = max(1, total_batch_size // num_workers)
 
 #train_config = {
     #"lr": 1e-5,

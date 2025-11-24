@@ -4,7 +4,7 @@ import argparse
 import os
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Union
 
 DEFAULT_DATA_ROOT = Path("/srv/nfs/kube-ray")
 
@@ -12,7 +12,7 @@ DEFAULT_DATA_ROOT = Path("/srv/nfs/kube-ray")
 @dataclass
 class DatasetPaths:
     data_root: Path
-    storage_root: Path
+    storage_root: Union[Path, str]
     checkpoint_dir: Optional[Path] = None
     keep_dir: Optional[Path] = None
 
@@ -57,9 +57,11 @@ def resolve_dataset_paths(args: argparse.Namespace) -> DatasetPaths:
     include_keep_dir = getattr(args, "_include_keep_dir", False)
 
     data_root = Path(args.data_root).expanduser().resolve(strict=False)
+
+    raw_storage = args.storage_root
     storage_root = (
-        Path(args.storage_root).expanduser()
-        if args.storage_root
+        Path(raw_storage).expanduser()
+        if raw_storage
         else data_root / "storage"
     )
     storage_root.mkdir(parents=True, exist_ok=True)

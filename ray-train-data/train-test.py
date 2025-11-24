@@ -3,6 +3,7 @@ import os
 os.environ.setdefault("RAY_TRAIN_V2_ENABLED", "0")
 import sys
 from pathlib import Path
+import subprocess
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
@@ -11,12 +12,13 @@ if str(REPO_ROOT) not in sys.path:
 import torch
 from torch.nn import CrossEntropyLoss, Linear
 from torch.optim import Adam, SGD
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 from torch.cuda.amp import GradScaler
 #import numpy as np
 from torchvision import transforms
 #from PIL import Image
 import pandas as pd
+import ray
 from ray import train, tune, data, air
 from ray.tune import Tuner, TuneConfig, RunConfig
 from ray.train import ScalingConfig
@@ -70,6 +72,64 @@ def _env_bool(name: str):
     if value.lower() in {"0", "false", "no", "off"}:
         return False
     return None
+
+
+def ensure_ray_connection():
+    if ray.is_initialized():
+        return
+    ray_address = os.environ.get("RAY_ADDRESS", "auto")
+    try:
+        ray.init(address=ray_address, ignore_reinit_error=True)
+    except Exception as exc:  # noqa: BLE001
+        print(
+            f"[WARN] Unable to auto-connect to Ray cluster via '{ray_address}': {exc}. "
+            "Starting a local Ray runtime."
+        )
+        ray.init(ignore_reinit_error=True)
+
+
+def get_visible_gpu_count() -> int:
+    ensure_ray_connection()
+    try:
+        resources = ray.cluster_resources()
+    except Exception as exc:  # noqa: BLE001
+        print(f"[WARN] Unable to query Ray cluster resources: {exc}")
+        resources = None
+    if resources:
+        gpu_total = resources.get("GPU", 0)
+        try:
+            return int(gpu_total)
+        except (TypeError, ValueError):
+            return int(float(gpu_total))
+    return torch.cuda.device_count() if torch.cuda.is_available() else 0
+
+
+def _detect_primary_interface() -> Optional[str]:
+    try:
+        route = subprocess.check_output(
+            ["ip", "route", "get", "8.8.8.8"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"[WARN] Unable to inspect default route for NCCL: {exc}")
+        return None
+    tokens = route.split()
+    if "dev" in tokens:
+        idx = tokens.index("dev")
+        if idx + 1 < len(tokens):
+            return tokens[idx + 1]
+    return None
+
+
+def ensure_nccl_socket_ifname():
+    if os.environ.get("NCCL_SOCKET_IFNAME"):
+        return
+    iface = _detect_primary_interface()
+    if iface:
+        os.environ["NCCL_SOCKET_IFNAME"] = iface
+        print(f"[INFO] NCCL_SOCKET_IFNAME set to '{iface}' for distributed training.")
+
 LABELS_CSV = DATA_ROOT / "labels.csv"
 VISIONLINE_DIR = DATA_ROOT / "visionline"
 
@@ -77,6 +137,8 @@ VISIONLINE_DIR = DATA_ROOT / "visionline"
 context = DataContext.get_current()
 context.verbose_stats_logs = True
 ray.data.DataContext.get_current().DEFAULT_ENABLE_PROGRESS_BAR_NAME_TRUNCATION = False
+
+ensure_ray_connection()
 
 def parse_filename(row: Dict[str, Any]) -> Dict[str, Any]:
     row["filename"] = os.path.basename(row["path"])
@@ -126,6 +188,7 @@ processed_image_ds = ray.data.read_images(str(VISIONLINE_DIR), mode="RGB", inclu
     .map(filter_numerical_columns)
 
 def train_func(config: Dict):
+    ensure_nccl_socket_ifname()
     start = 1
     lr = config["lr"]
     epochs = config["epochs"]
@@ -293,13 +356,13 @@ elif env_gpu is not None:
     use_gpu = env_gpu
 else:
     use_gpu = torch.cuda.is_available()
-available_gpus = torch.cuda.device_count() if torch.cuda.is_available() else 0
+available_gpus = get_visible_gpu_count() if use_gpu else 0
 if use_gpu and available_gpus == 0:
-    print("[WARN] GPU usage requested but no CUDA devices detected; falling back to CPU.")
+    print("[WARN] GPU usage requested but Ray reports no cluster GPUs; falling back to CPU.")
     use_gpu = False
-if use_gpu and available_gpus and num_workers > available_gpus:
+elif use_gpu and available_gpus and num_workers > available_gpus:
     print(
-        f"[WARN] Requested {num_workers} GPU workers but only {available_gpus} GPUs are visible. "
+        f"[WARN] Requested {num_workers} GPU workers but only {available_gpus} GPUs are available in the Ray cluster. "
         f"Capping to {available_gpus}."
     )
     num_workers = max(1, available_gpus)

@@ -1,5 +1,0 @@
-Traceback (most recent call last):
-  File "/home/farzangh/ray/nfs-ray/ray-data-train-tune/ray-data-train-tune.py", line 32, in <module>
-    for item in os.listdir(root_directory):
-                ~~~~~~~~~~^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/srv/nfs/kube-ray/storage'

@@ -1,1053 +1,0 @@
-2025-11-19 20:04:59,577	INFO worker.py:2003 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:8266 [39m[22m
-/home/farzangh/.local/lib/python3.13/site-packages/ray/_private/worker.py:2051: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
-  warnings.warn(
-2025-11-19 20:05:00,703	INFO streaming_executor.py:85 -- A new progress UI is available. To enable, set `ray.data.DataContext.get_current().enable_rich_progress_bars = True`.
-2025-11-19 20:05:00,703	INFO logging.py:397 -- Registered dataset logger for dataset dataset_7_0
-2025-11-19 20:05:00,717	INFO streaming_executor.py:170 -- Starting execution of Dataset dataset_7_0. Full logs are in /tmp/ray/session_2025-11-19_20-04-57_384908_1954815/logs/ray-data
-2025-11-19 20:05:00,717	INFO streaming_executor.py:171 -- Execution plan of Dataset dataset_7_0: InputDataBuffer[Input] -> AllToAllOperator[ReadImage->Map(transform_image)->Map(parse_filename)->Map(add_label)->Map(convert_to_torch)->Map(filter_numerical_columns)->RandomShuffle] -> TaskPoolMapOperator[Project] -> AggregateNumRows[AggregateNumRows]
-Running 0:   0%|          | 0.00/1.00 [00:00<?, ? row/s]2025-11-19 20:05:00,827	WARNING progress_bar.py:233 -- Truncating long operator name to 100 characters. To disable this behavior, set `ray.data.DataContext.get_current().DEFAULT_ENABLE_PROGRESS_BAR_NAME_TRUNCATION = False`.
-
-- ReadImage->Map(transform_image)->Map(parse_filename)->Map(add_label)->...->RandomShuffle 1: 0.00 row [00:00, ? row/s][A
-
-Shuffle Map 2:   0%|          | 0.00/1.00 [00:00<?, ? row/s][A[A
-
-
-Shuffle Reduce 3:   0%|          | 0.00/1.00 [00:00<?, ? row/s][A[A[A
-
-
-
-- Project 4: 0.00 row [00:00, ? row/s][A[A[A[A
-
-
-
-
-- AggregateNumRows 5:   0%|          | 0.00/1.00 [00:00<?, ? row/s][A[A[A[A[A2025-11-19 20:05:00,828	WARNING resource_manager.py:134 -- ⚠️  Ray's object store is configured to use only 42.9% of available memory (59.2GiB out of 138.1GiB total). For optimal Ray Data performance, we recommend setting the object store to at least 50% of available memory. You can do this by setting the 'object_store_memory' parameter when calling ray.init() or by setting the RAY_DEFAULT_OBJECT_STORE_MEMORY_PROPORTION environment variable.
-
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:01<?, ? row/s][A[A
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:01<?, ? row/s][A[A
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:02<?, ? row/s][A[A
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:03<?, ? row/s][A[A                                                        
-                                                                                                                       [A
-
-                                                               [A[A
-
-
-                                                               [A[A[A
-
-
-
-                                      [A[A[A[A
-
-
-
-
-                                                                   [A[A[A[A[A[36m(map pid=1955761)[0m /home/farzangh/.local/lib/python3.13/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:206.)
-Running 0:   0%|          | 0.00/1.00 [00:03<?, ? row/s]
-- ReadImage->Map(transform_image)->Map(parse_filename)->Map(add_label)->...->RandomShuffle 1: 0.00 row [00:03, ? row/s][A
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:03<?, ? row/s][A[A
-
-
-Shuffle Reduce 3:   0%|          | 0.00/1.00 [00:03<?, ? row/s][A[A[A
-
-
-
-- Project 4: 0.00 row [00:03, ? row/s][A[A[A[A
-
-
-
-
-- AggregateNumRows 5:   0%|          | 0.00/1.00 [00:03<?, ? row/s][A[A[A[A[A                                                        
-                                                                                                                       [A
-
-                                                               [A[A
-
-
-                                                               [A[A[A
-
-
-
-                                      [A[A[A[A
-
-
-
-
-                                                                   [A[A[A[A[A[36m(map pid=1955761)[0m   img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
-Running 0:   0%|          | 0.00/1.00 [00:03<?, ? row/s]
-- ReadImage->Map(transform_image)->Map(parse_filename)->Map(add_label)->...->RandomShuffle 1: 0.00 row [00:03, ? row/s][A
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:03<?, ? row/s][A[A
-
-
-Shuffle Reduce 3:   0%|          | 0.00/1.00 [00:03<?, ? row/s][A[A[A
-
-
-
-- Project 4: 0.00 row [00:03, ? row/s][A[A[A[A
-
-
-
-
-- AggregateNumRows 5:   0%|          | 0.00/1.00 [00:03<?, ? row/s][A[A[A[A[A
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:04<?, ? row/s][A[A
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:05<?, ? row/s][A[A
-
-  *- Shuffle Map:   0%|          | 0.00/192 [00:06<?, ? row/s] [A[A
-
-  *- Shuffle Map: 100%|██████████| 192/192 [00:06<00:00, 31.7 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 192/192 [00:06<00:00, 31.7 row/s][A[A
-
-  *- Shuffle Map:  76%|███████▌  | 192/252 [00:07<00:01, 31.7 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 252/252 [00:07<00:00, 36.8 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 252/252 [00:07<00:00, 36.8 row/s][A[A
-
-  *- Shuffle Map:  58%|█████▊    | 252/436 [00:08<00:04, 36.8 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 436/436 [00:08<00:00, 67.4 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 436/436 [00:08<00:00, 67.4 row/s][A[A
-
-  *- Shuffle Map:  86%|████████▌ | 436/508 [00:09<00:01, 67.4 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 508/508 [00:09<00:00, 67.9 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 508/508 [00:09<00:00, 67.9 row/s][A[A
-
-
-  *- Shuffle Reduce:   0%|          | 0.00/1.00 [00:10<?, ? row/s][A[A[A
-
-
-  *- Shuffle Reduce:   0%|          | 0.00/768 [00:10<?, ? row/s] [A[A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:10<00:00, 72.7 row/s][A[A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:10<00:00, 72.7 row/s][A[A[A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 0 rows output: : 0.00 row [00:10, ? row/s][A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 0 rows output: : 0.00 row [00:10, ? row/s][A
-
-
-
-- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store: : 0.00 row [00:10, ? row/s][A[A[A[A
-
-
-
-- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store: : 0.00 row [00:10, ? row/s][A[A[A[A
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s][A[A[A[A[A
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s][A[A[A[A[ARunning Dataset: dataset_7_0. Active & requested resources: 0/64 CPU, 0.0B/29.6GB object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s]Running Dataset: dataset_7_0. Active & requested resources: 0/64 CPU, 0.0B/29.6GB object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s]2025-11-19 20:05:11,751	INFO streaming_executor.py:298 -- ✔️  Dataset dataset_7_0 execution finished in 11.03 seconds
-✔️  Dataset dataset_7_0 execution finished in 11.03 seconds:   0%|          | 0.00/1.00 [00:10<?, ? row/s]                                   ✔️  Dataset dataset_7_0 execution finished in 11.03 seconds: 100%|██████████| 1.00/1.00 [00:10<00:00, 10.9s/ row]✔️  Dataset dataset_7_0 execution finished in 11.03 seconds: 100%|██████████| 1.00/1.00 [00:10<00:00, 10.9s/ row]                                                                                                                 
-                                                                                                                                                         [A
-
-                                                                    [A[A
-
-
-                                                                       [A[A[A
-
-
-
-                                                                                                                    [A[A[A[A
-
-
-
-
-                                                                                                                                               [A[A[A[A[A✔️  Dataset dataset_7_0 execution finished in 11.03 seconds: 100%|██████████| 1.00/1.00 [00:10<00:00, 10.9s/ row]
-
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 0 rows output: : 0.00 row [00:10, ? row/s][A
-
-  *- Shuffle Map: 100%|██████████| 508/508 [00:10<00:00, 67.9 row/s][A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:10<00:00, 72.7 row/s][A[A[A
-
-
-
-- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store: : 0.00 row [00:10, ? row/s][A[A[A[A
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s][A[A[A[A[A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 768 rows output: : 0.00 row [00:10, ? row/s][A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 768 rows output:   0%|          | 0.00/768 [00:10<?, ? row/s][A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 768 rows output: 100%|██████████| 768/768 [00:10<00:00, 70.3 row/s][A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 768 rows output: 100%|██████████| 768/768 [00:10<00:00, 70.3 row/s][A
-                                                                                                                                                                                  [A
-
-                                                                    [A[A
-
-
-                                                                       [A[A[A
-
-
-
-                                                                                                                    [A[A[A[A
-
-
-
-
-                                                                                                                                               [A[A[A[A[A- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 768 rows output: 100%|██████████| 768/768 [00:10<00:00, 70.3 row/s]
-
-
-  *- Shuffle Map: 100%|██████████| 508/508 [00:10<00:00, 67.9 row/s][A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:10<00:00, 72.7 row/s][A[A[A
-
-
-
-- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store: : 0.00 row [00:10, ? row/s][A[A[A[A
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s][A[A[A[A[A
-
-  *- Shuffle Map:  66%|██████▌   | 508/768 [00:10<00:03, 67.9 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 768/768 [00:10<00:00, 97.5 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 768/768 [00:10<00:00, 97.5 row/s][A[A
-
-                                                                    [A[A
-
-
-                                                                       [A[A[A
-
-
-
-                                                                                                                    [A[A[A[A
-
-
-
-
-                                                                                                                                               [A[A[A[A[A  *- Shuffle Map: 100%|██████████| 768/768 [00:10<00:00, 70.3 row/s]
-
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:10<00:00, 72.7 row/s][A[A[A
-
-
-
-- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store: : 0.00 row [00:10, ? row/s][A[A[A[A
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s][A[A[A[A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:10<00:00, 72.7 row/s][A[A[A
-
-
-                                                                       [A[A[A
-
-
-
-                                                                                                                    [A[A[A[A
-
-
-
-
-                                                                                                                                               [A[A[A[A[A  *- Shuffle Reduce: 100%|██████████| 768/768 [00:10<00:00, 70.3 row/s]
-
-
-
-
-- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store: : 0.00 row [00:10, ? row/s][A[A[A[A
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s][A[A[A[A[A
-
-
-
-- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store:   0%|          | 0.00/768 [00:10<?, ? row/s][A[A[A[A
-
-
-
-- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store: 100%|██████████| 768/768 [00:10<00:00, 70.3 row/s][A[A[A[A
-
-
-
-- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store: 100%|██████████| 768/768 [00:10<00:00, 70.3 row/s][A[A[A[A
-
-
-
-                                                                                                                                           [A[A[A[A
-
-
-
-
-                                                                                                                                               [A[A[A[A[A- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store: 100%|██████████| 768/768 [00:10<00:00, 70.3 row/s]
-
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s][A[A[A[A[A
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 8.0B object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s][A[A[A[A[A
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 8.0B object store: 100%|██████████| 1.00/1.00 [00:10<00:00, 10.9s/ row][A[A[A[A[A
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 8.0B object store: 100%|██████████| 1.00/1.00 [00:10<00:00, 10.9s/ row][A[A[A[A[A
-
-
-
-
-                                                                                                                                                      [A[A[A[A[A- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 8.0B object store: 100%|██████████| 1.00/1.00 [00:10<00:00, 10.9s/ row]
-2025-11-19 20:05:11,757	INFO util.py:257 -- Exiting prefetcher's background thread
-2025-11-19 20:05:11,758	INFO logging.py:397 -- Registered dataset logger for dataset dataset_6_0
-2025-11-19 20:05:11,764	INFO streaming_executor.py:170 -- Starting execution of Dataset dataset_6_0. Full logs are in /tmp/ray/session_2025-11-19_20-04-57_384908_1954815/logs/ray-data
-2025-11-19 20:05:11,764	INFO streaming_executor.py:171 -- Execution plan of Dataset dataset_6_0: InputDataBuffer[Input] -> AllToAllOperator[ReadImage->Map(transform_image)->Map(parse_filename)->Map(add_label)->Map(convert_to_torch)->Map(filter_numerical_columns)->RandomShuffle]
-Running 0: 0.00 row [00:00, ? row/s]
-- ReadImage->Map(transform_image)->Map(parse_filename)->Map(add_label)->...->RandomShuffle 1: 0.00 row [00:00, ? row/s][A
-
-Shuffle Map 2:   0%|          | 0.00/1.00 [00:00<?, ? row/s][A[A
-
-
-Shuffle Reduce 3:   0%|          | 0.00/1.00 [00:00<?, ? row/s][A[A[A
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:01<?, ? row/s][A[A
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:01<?, ? row/s][A[A
-
-  *- Shuffle Map:   0%|          | 0.00/128 [00:02<?, ? row/s] [A[A
-
-  *- Shuffle Map: 100%|██████████| 128/128 [00:02<00:00, 59.1 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 128/128 [00:02<00:00, 59.1 row/s][A[A
-
-  *- Shuffle Map:  50%|█████     | 128/256 [00:03<00:02, 59.1 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 256/256 [00:03<00:00, 85.5 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 256/256 [00:03<00:00, 85.5 row/s][A[A
-
-  *- Shuffle Map:  65%|██████▌   | 256/392 [00:04<00:01, 85.5 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 392/392 [00:04<00:00, 102 row/s] [A[A
-
-  *- Shuffle Map: 100%|██████████| 392/392 [00:04<00:00, 102 row/s][A[A
-
-  *- Shuffle Map:  77%|███████▋  | 392/512 [00:05<00:01, 102 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 512/512 [00:05<00:00, 107 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 512/512 [00:05<00:00, 107 row/s][A[A
-
-  *- Shuffle Map:  69%|██████▊   | 512/747 [00:06<00:02, 107 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 747/747 [00:06<00:00, 147 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 747/747 [00:06<00:00, 147 row/s][A[A
-
-
-  *- Shuffle Reduce:   0%|          | 0.00/1.00 [00:06<?, ? row/s][A[A[A
-
-
-  *- Shuffle Reduce:   0%|          | 0.00/768 [00:06<?, ? row/s] [A[A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:06<00:00, 112 row/s][A[A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:06<00:00, 112 row/s][A[A[A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 0 rows output: : 0.00 row [00:06, ? row/s][A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 0 rows output: : 0.00 row [00:06, ? row/s][ARunning Dataset: dataset_6_0. Active & requested resources: 0/64 CPU, 0.0B/29.6GB object store: : 0.00 row [00:06, ? row/s]Running Dataset: dataset_6_0. Active & requested resources: 0/64 CPU, 0.0B/29.6GB object store: : 0.00 row [00:06, ? row/s]2025-11-19 20:05:18,726	INFO streaming_executor.py:298 -- ✔️  Dataset dataset_6_0 execution finished in 6.96 seconds
-✔️  Dataset dataset_6_0 execution finished in 6.96 seconds: : 0.00 row [00:06, ? row/s]                                    ✔️  Dataset dataset_6_0 execution finished in 6.96 seconds:   0%|          | 0.00/768 [00:06<?, ? row/s]✔️  Dataset dataset_6_0 execution finished in 6.96 seconds: 100%|██████████| 768/768 [00:06<00:00, 112 row/s]✔️  Dataset dataset_6_0 execution finished in 6.96 seconds: 100%|██████████| 768/768 [00:06<00:00, 112 row/s]                                                                                                             
-                                                                                                                                                         [A
-
-                                                                   [A[A
-
-
-                                                                      [A[A[A✔️  Dataset dataset_6_0 execution finished in 6.96 seconds: 100%|██████████| 768/768 [00:06<00:00, 112 row/s]
-
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 0 rows output: : 0.00 row [00:06, ? row/s][A
-
-  *- Shuffle Map: 100%|██████████| 747/747 [00:06<00:00, 147 row/s][A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:06<00:00, 112 row/s][A[A[A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 144.0MB object store; 768 rows output: : 0.00 row [00:06, ? row/s][A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 144.0MB object store; 768 rows output:   0%|          | 0.00/768 [00:06<?, ? row/s][A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 144.0MB object store; 768 rows output: 100%|██████████| 768/768 [00:06<00:00, 112 row/s][A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 144.0MB object store; 768 rows output: 100%|██████████| 768/768 [00:06<00:00, 112 row/s][A
-                                                                                                                                                                                    [A
-
-                                                                   [A[A
-
-
-                                                                      [A[A[A- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 144.0MB object store; 768 rows output: 100%|██████████| 768/768 [00:06<00:00, 112 row/s]
-
-
-  *- Shuffle Map: 100%|██████████| 747/747 [00:06<00:00, 147 row/s][A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:06<00:00, 112 row/s][A[A[A
-
-  *- Shuffle Map:  97%|█████████▋| 747/768 [00:06<00:00, 147 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 768/768 [00:06<00:00, 124 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 768/768 [00:06<00:00, 124 row/s][A[A
-
-                                                                   [A[A
-
-
-                                                                      [A[A[A  *- Shuffle Map: 100%|██████████| 768/768 [00:06<00:00, 112 row/s]
-
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:06<00:00, 112 row/s][A[A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:06<00:00, 112 row/s][A[A[A
-
-
-                                                                      [A[A[A  *- Shuffle Reduce: 100%|██████████| 768/768 [00:06<00:00, 112 row/s]
-[36m(TrainController pid=1964073)[0m Attempting to start training worker group of size 1 with the following resources: [{'GPU': 1}] * 1
-[36m(map pid=1959704)[0m /home/farzangh/.local/lib/python3.13/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:206.)[32m [repeated 63x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
-[36m(map pid=1959704)[0m   img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()[32m [repeated 63x across cluster][0m
-[36m(RayTrainWorker pid=1964263)[0m Setting up process group for: env:// [rank=0, world_size=1]
-[36m(TrainController pid=1964073)[0m Started training worker group of size 1: 
-[36m(TrainController pid=1964073)[0m - (ip=192.168.209.203, pid=1964263) world_rank=0, local_rank=0, node_rank=0
-[36m(RayTrainWorker pid=1964263)[0m Moving model to device: cuda:0
-[36m(RayTrainWorker pid=1964263)[0m /home/farzangh/ray/nfs-ray/ray-train-data/ray-data-train.py:135: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
-[36m(RayTrainWorker pid=1964263)[0m   scaler = torch.cuda.amp.GradScaler(enabled=torch.cuda.is_available())
-[36m(SplitCoordinator pid=1964422)[0m A new progress UI is available. To enable, set `ray.data.DataContext.get_current().enable_rich_progress_bars = True`.
-[36m(SplitCoordinator pid=1964422)[0m Registered dataset logger for dataset train_10_0
-[36m(SplitCoordinator pid=1964422)[0m Starting execution of Dataset train_10_0. Full logs are in /tmp/ray/session_2025-11-19_20-04-57_384908_1954815/logs/ray-data
-[36m(SplitCoordinator pid=1964422)[0m Execution plan of Dataset train_10_0: InputDataBuffer[Input] -> OutputSplitter[split(1, equal=True)]
-[36m(SplitCoordinator pid=1964422)[0m ⚠️  Ray's object store is configured to use only 42.9% of available memory (59.2GiB out of 138.1GiB total). For optimal Ray Data performance, we recommend setting the object store to at least 50% of available memory. You can do this by setting the 'object_store_memory' parameter when calling ray.init() or by setting the RAY_DEFAULT_OBJECT_STORE_MEMORY_PROPORTION environment variable.
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:01, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:01, ? row/s][A                                                  
-                                                                 [A[36m(SplitCoordinator pid=1964422)[0m ✔️  Dataset train_10_0 execution finished in 0.96 seconds
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:01, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:01, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_0 execution finished in 0.96 seconds: : 0.00 row [00:01, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_0 execution finished in 0.96 seconds: : 576 row [00:01, 562 row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_0 execution finished in 0.96 seconds: : 576 row [00:01, 562 row/s]                                                                                                     
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_0 execution finished in 0.96 seconds: : 576 row [00:01, 562 row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:01, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:01, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:01, 562 row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:01, 562 row/s][A
-                                                                                                                                                                        [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:01, 562 row/s]
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_0 execution finished in 0.11 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_0 execution finished in 0.11 seconds: : 192 row [00:00, 1.80k row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_0 execution finished in 0.11 seconds: : 192 row [00:00, 1.80k row/s]                                                                                                      
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_0 execution finished in 0.11 seconds: : 192 row [00:00, 1.80k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.80k row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.80k row/s][A
-                                                                                                                                                                         [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.79k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-26.200723)
-[36m(RayTrainWorker pid=1964263)[0m Reporting training result 1: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-26.200723), metrics={'train_loss': 0.42840080418520504, 'epoch': 0, 'test_loss': 1.6963909020026524, 'test_accuracy': 0.6041666666666666, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.42840080418520504, 'epoch': 0, 'test_loss': 1.6963909020026524, 'test_accuracy': 0.6041666666666666, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_1 execution finished in 0.43 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_1 execution finished in 0.43 seconds: : 576 row [00:00, 1.40k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_1 execution finished in 0.43 seconds: : 576 row [00:00, 1.40k row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_1 execution finished in 0.43 seconds: : 576 row [00:00, 1.40k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s]
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-26.879399)
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Reporting training result 2: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-26.879399), metrics={'train_loss': 0.21223081358604962, 'epoch': 1, 'test_loss': 0.5663838237524033, 'test_accuracy': 0.7708333333333334, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.21223081358604962, 'epoch': 1, 'test_loss': 0.5663838237524033, 'test_accuracy': 0.7708333333333334, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]                                                  
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s][A
-                                                                 [A
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[A
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-                                                  [A
-
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s][A[A
-
-                                                                 [A[A
-
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[A[A
-
-[2m[36m(pid=1964421) [0m✔️  Dataset test_12_1 execution finished in 0.08 seconds: : 0.00 row [00:00, ? row/s][A[A
-
-[2m[36m(pid=1964421) [0m✔️  Dataset test_12_1 execution finished in 0.08 seconds: : 192 row [00:00, 1.81k row/s][A[A
-
-[2m[36m(pid=1964421) [0m✔️  Dataset test_12_1 execution finished in 0.08 seconds: : 192 row [00:00, 1.81k row/s][A[A                                                  
-                                                                 [A
-
-                                                                                                      [A[A
-
-
-                                                                 [A[A[A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_1 execution finished in 0.08 seconds: : 192 row [00:00, 1.81k row/s]
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[A[A
-
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A[A[A
-
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.81k row/s][A[A[A
-
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.81k row/s][A[A[A                                                  
-                                                                 [A
-
-
-                                                                                                                                                                         [A[A[A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.80k row/s]
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_2 execution finished in 0.40 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_2 execution finished in 0.40 seconds: : 576 row [00:00, 1.40k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_2 execution finished in 0.40 seconds: : 576 row [00:00, 1.40k row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_2 execution finished in 0.40 seconds: : 576 row [00:00, 1.40k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_2 execution finished in 0.07 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_2 execution finished in 0.07 seconds: : 192 row [00:00, 1.82k row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_2 execution finished in 0.07 seconds: : 192 row [00:00, 1.82k row/s]                                                                                                      
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_2 execution finished in 0.07 seconds: : 192 row [00:00, 1.82k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.82k row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.82k row/s][A
-                                                                                                                                                                         [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.82k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-27.531276)
-[36m(RayTrainWorker pid=1964263)[0m Reporting training result 3: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-27.531276), metrics={'train_loss': 0.1733395347578658, 'epoch': 2, 'test_loss': 0.4523771709452073, 'test_accuracy': 0.875, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.1733395347578658, 'epoch': 2, 'test_loss': 0.4523771709452073, 'test_accuracy': 0.875, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_3 execution finished in 0.42 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_3 execution finished in 0.42 seconds: : 576 row [00:00, 1.40k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_3 execution finished in 0.42 seconds: : 576 row [00:00, 1.40k row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_3 execution finished in 0.42 seconds: : 576 row [00:00, 1.40k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_3 execution finished in 0.08 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_3 execution finished in 0.08 seconds: : 192 row [00:00, 1.82k row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_3 execution finished in 0.08 seconds: : 192 row [00:00, 1.82k row/s]                                                                                                      
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_3 execution finished in 0.08 seconds: : 192 row [00:00, 1.81k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.81k row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.81k row/s][A
-                                                                                                                                                                         [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.81k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-29.296607)
-[36m(RayTrainWorker pid=1964263)[0m Reporting training result 4: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-29.296607), metrics={'train_loss': 0.15521645939184558, 'epoch': 3, 'test_loss': 0.2720349698017041, 'test_accuracy': 0.9427083333333334, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.15521645939184558, 'epoch': 3, 'test_loss': 0.2720349698017041, 'test_accuracy': 0.9427083333333334, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[36m(SplitCoordinator pid=1964421)[0m A new progress UI is available. To enable, set `ray.data.DataContext.get_current().enable_rich_progress_bars = True`.
-[36m(SplitCoordinator pid=1964421)[0m Registered dataset logger for dataset test_12_3[32m [repeated 7x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m Starting execution of Dataset test_12_3. Full logs are in /tmp/ray/session_2025-11-19_20-04-57_384908_1954815/logs/ray-data[32m [repeated 7x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m Execution plan of Dataset test_12_3: InputDataBuffer[Input] -> OutputSplitter[split(1, equal=True)][32m [repeated 7x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m ⚠️  Ray's object store is configured to use only 42.9% of available memory (59.2GiB out of 138.1GiB total). For optimal Ray Data performance, we recommend setting the object store to at least 50% of available memory. You can do this by setting the 'object_store_memory' parameter when calling ray.init() or by setting the RAY_DEFAULT_OBJECT_STORE_MEMORY_PROPORTION environment variable.
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(SplitCoordinator pid=1964421)[0m ✔️  Dataset test_12_3 execution finished in 0.08 seconds[32m [repeated 7x across cluster][0m
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_4 execution finished in 0.41 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_4 execution finished in 0.41 seconds: : 576 row [00:00, 1.40k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_4 execution finished in 0.41 seconds: : 576 row [00:00, 1.40k row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_4 execution finished in 0.41 seconds: : 576 row [00:00, 1.40k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s]
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_4 execution finished in 0.07 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_4 execution finished in 0.07 seconds: : 192 row [00:00, 1.84k row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_4 execution finished in 0.07 seconds: : 192 row [00:00, 1.84k row/s]                                                                                                      
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_4 execution finished in 0.07 seconds: : 192 row [00:00, 1.83k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.83k row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.83k row/s][A
-                                                                                                                                                                         [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.83k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-31.284653)
-[36m(RayTrainWorker pid=1964263)[0m Reporting training result 5: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-31.284653), metrics={'train_loss': 0.1418193272418446, 'epoch': 4, 'test_loss': 0.3267644133108358, 'test_accuracy': 0.8958333333333334, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.1418193272418446, 'epoch': 4, 'test_loss': 0.3267644133108358, 'test_accuracy': 0.8958333333333334, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_5 execution finished in 0.40 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_5 execution finished in 0.40 seconds: : 576 row [00:00, 1.40k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_5 execution finished in 0.40 seconds: : 576 row [00:00, 1.40k row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_5 execution finished in 0.40 seconds: : 576 row [00:00, 1.40k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s]
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_5 execution finished in 0.08 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_5 execution finished in 0.08 seconds: : 192 row [00:00, 1.83k row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_5 execution finished in 0.08 seconds: : 192 row [00:00, 1.83k row/s]                                                                                                      
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_5 execution finished in 0.08 seconds: : 192 row [00:00, 1.82k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.82k row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.82k row/s][A
-                                                                                                                                                                         [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.82k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-33.288352)
-[36m(RayTrainWorker pid=1964263)[0m Reporting training result 6: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-33.288352), metrics={'train_loss': 0.13298388467066818, 'epoch': 5, 'test_loss': 0.18066135933622718, 'test_accuracy': 0.9479166666666666, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.13298388467066818, 'epoch': 5, 'test_loss': 0.18066135933622718, 'test_accuracy': 0.9479166666666666, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_6 execution finished in 0.40 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_6 execution finished in 0.40 seconds: : 576 row [00:00, 1.39k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_6 execution finished in 0.40 seconds: : 576 row [00:00, 1.39k row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_6 execution finished in 0.40 seconds: : 576 row [00:00, 1.39k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s]
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_6 execution finished in 0.08 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_6 execution finished in 0.08 seconds: : 192 row [00:00, 1.83k row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_6 execution finished in 0.08 seconds: : 192 row [00:00, 1.83k row/s]                                                                                                      
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_6 execution finished in 0.08 seconds: : 192 row [00:00, 1.82k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.82k row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.82k row/s][A
-                                                                                                                                                                         [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.82k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-35.305809)
-[36m(RayTrainWorker pid=1964263)[0m Reporting training result 7: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-35.305809), metrics={'train_loss': 0.06740163825452328, 'epoch': 6, 'test_loss': 0.36490943546717364, 'test_accuracy': 0.8854166666666666, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.06740163825452328, 'epoch': 6, 'test_loss': 0.36490943546717364, 'test_accuracy': 0.8854166666666666, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[36m(SplitCoordinator pid=1964421)[0m Registered dataset logger for dataset test_12_6[32m [repeated 6x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m Starting execution of Dataset test_12_6. Full logs are in /tmp/ray/session_2025-11-19_20-04-57_384908_1954815/logs/ray-data[32m [repeated 6x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m Execution plan of Dataset test_12_6: InputDataBuffer[Input] -> OutputSplitter[split(1, equal=True)][32m [repeated 6x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m ✔️  Dataset test_12_6 execution finished in 0.08 seconds[32m [repeated 6x across cluster][0m
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_7 execution finished in 0.40 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_7 execution finished in 0.40 seconds: : 576 row [00:00, 1.39k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_7 execution finished in 0.40 seconds: : 576 row [00:00, 1.39k row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_7 execution finished in 0.40 seconds: : 576 row [00:00, 1.39k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s]
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-37.305823)
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Reporting training result 8: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-37.305823), metrics={'train_loss': 0.023397972393367026, 'epoch': 7, 'test_loss': 1.764349639415741, 'test_accuracy': 0.6979166666666666, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_7 execution finished in 0.07 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_7 execution finished in 0.07 seconds: : 192 row [00:00, 1.82k row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_7 execution finished in 0.07 seconds: : 192 row [00:00, 1.82k row/s]                                                                                                      
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_7 execution finished in 0.07 seconds: : 192 row [00:00, 1.82k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.82k row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.82k row/s][A
-                                                                                                                                                                         [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.82k row/s]
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.023397972393367026, 'epoch': 7, 'test_loss': 1.764349639415741, 'test_accuracy': 0.6979166666666666, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_8 execution finished in 0.40 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_8 execution finished in 0.40 seconds: : 576 row [00:00, 1.40k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_8 execution finished in 0.40 seconds: : 576 row [00:00, 1.40k row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_8 execution finished in 0.40 seconds: : 576 row [00:00, 1.40k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s]
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_8 execution finished in 0.07 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_8 execution finished in 0.07 seconds: : 192 row [00:00, 1.83k row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_8 execution finished in 0.07 seconds: : 192 row [00:00, 1.83k row/s]                                                                                                      
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_8 execution finished in 0.07 seconds: : 192 row [00:00, 1.83k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.83k row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.83k row/s][A
-                                                                                                                                                                         [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.82k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-39.312439)
-[36m(RayTrainWorker pid=1964263)[0m Reporting training result 9: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-39.312439), metrics={'train_loss': 0.07653213913242023, 'epoch': 8, 'test_loss': 2.327890396118164, 'test_accuracy': 0.6145833333333334, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.07653213913242023, 'epoch': 8, 'test_loss': 2.327890396118164, 'test_accuracy': 0.6145833333333334, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_9 execution finished in 0.42 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_9 execution finished in 0.42 seconds: : 576 row [00:00, 1.40k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_9 execution finished in 0.42 seconds: : 576 row [00:00, 1.40k row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_9 execution finished in 0.42 seconds: : 576 row [00:00, 1.39k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_9 execution finished in 0.08 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_9 execution finished in 0.08 seconds: : 192 row [00:00, 1.82k row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_9 execution finished in 0.08 seconds: : 192 row [00:00, 1.82k row/s]                                                                                                      
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_9 execution finished in 0.08 seconds: : 192 row [00:00, 1.81k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.81k row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.81k row/s][A
-                                                                                                                                                                         [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.81k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-41.350269)
-[36m(RayTrainWorker pid=1964263)[0m Reporting training result 10: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-41.350269), metrics={'train_loss': 0.08502954513662392, 'epoch': 9, 'test_loss': 0.2884737434796989, 'test_accuracy': 0.9114583333333334, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.08502954513662392, 'epoch': 9, 'test_loss': 0.2884737434796989, 'test_accuracy': 0.9114583333333334, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[36m(SplitCoordinator pid=1964421)[0m Registered dataset logger for dataset test_12_9[32m [repeated 6x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m Starting execution of Dataset test_12_9. Full logs are in /tmp/ray/session_2025-11-19_20-04-57_384908_1954815/logs/ray-data[32m [repeated 6x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m Execution plan of Dataset test_12_9: InputDataBuffer[Input] -> OutputSplitter[split(1, equal=True)][32m [repeated 6x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m ✔️  Dataset test_12_9 execution finished in 0.08 seconds[32m [repeated 6x across cluster][0m
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_10 execution finished in 0.41 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_10 execution finished in 0.41 seconds: : 576 row [00:00, 1.40k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_10 execution finished in 0.41 seconds: : 576 row [00:00, 1.40k row/s]                                                                                                        
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_10 execution finished in 0.41 seconds: : 576 row [00:00, 1.39k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_10 execution finished in 0.07 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_10 execution finished in 0.07 seconds: : 192 row [00:00, 1.03M row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_10 execution finished in 0.07 seconds: : 192 row [00:00, 652k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 518k row/s][A
-                                                                                                                                                                        [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 422k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-43.341742)
-[36m(RayTrainWorker pid=1964263)[0m Reporting training result 11: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-43.341742), metrics={'train_loss': 0.08621221718688805, 'epoch': 10, 'test_loss': 0.32342461838076514, 'test_accuracy': 0.8802083333333334, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.08621221718688805, 'epoch': 10, 'test_loss': 0.32342461838076514, 'test_accuracy': 0.8802083333333334, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_11 execution finished in 0.40 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_11 execution finished in 0.40 seconds: : 576 row [00:00, 1.40k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_11 execution finished in 0.40 seconds: : 576 row [00:00, 1.40k row/s]                                                                                                        
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_11 execution finished in 0.40 seconds: : 576 row [00:00, 1.39k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s]
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_11 execution finished in 0.07 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_11 execution finished in 0.07 seconds: : 192 row [00:00, 1.81k row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_11 execution finished in 0.07 seconds: : 192 row [00:00, 1.81k row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_11 execution finished in 0.07 seconds: : 192 row [00:00, 1.81k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.81k row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.81k row/s][A
-                                                                                                                                                                         [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.81k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-45.350957)
-[36m(RayTrainWorker pid=1964263)[0m Reporting training result 12: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-45.350957), metrics={'train_loss': 0.05991174177163177, 'epoch': 11, 'test_loss': 0.4849594343298425, 'test_accuracy': 0.8958333333333334, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.05991174177163177, 'epoch': 11, 'test_loss': 0.4849594343298425, 'test_accuracy': 0.8958333333333334, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_12 execution finished in 0.42 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_12 execution finished in 0.42 seconds: : 576 row [00:00, 1.40k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_12 execution finished in 0.42 seconds: : 576 row [00:00, 1.40k row/s]                                                                                                        
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_12 execution finished in 0.42 seconds: : 576 row [00:00, 1.40k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s]
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_12 execution finished in 0.08 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_12 execution finished in 0.08 seconds: : 192 row [00:00, 81.2k row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_12 execution finished in 0.08 seconds: : 192 row [00:00, 77.8k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 76.5k row/s][A
-                                                                                                                                                                         [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 74.3k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-47.379915)
-[36m(RayTrainWorker pid=1964263)[0m Reporting training result 13: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-47.379915), metrics={'train_loss': 0.015893931604093976, 'epoch': 12, 'test_loss': 1.9798595358928044, 'test_accuracy': 0.6875, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.015893931604093976, 'epoch': 12, 'test_loss': 1.9798595358928044, 'test_accuracy': 0.6875, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[36m(SplitCoordinator pid=1964421)[0m Registered dataset logger for dataset test_12_12[32m [repeated 6x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m Starting execution of Dataset test_12_12. Full logs are in /tmp/ray/session_2025-11-19_20-04-57_384908_1954815/logs/ray-data[32m [repeated 6x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m Execution plan of Dataset test_12_12: InputDataBuffer[Input] -> OutputSplitter[split(1, equal=True)][32m [repeated 6x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m ✔️  Dataset test_12_12 execution finished in 0.08 seconds[32m [repeated 6x across cluster][0m
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_13 execution finished in 0.40 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_13 execution finished in 0.40 seconds: : 576 row [00:00, 1.40k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_13 execution finished in 0.40 seconds: : 576 row [00:00, 1.40k row/s]                                                                                                        
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_13 execution finished in 0.40 seconds: : 576 row [00:00, 1.40k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s]
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_13 execution finished in 0.07 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_13 execution finished in 0.07 seconds: : 192 row [00:00, 1.82k row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_13 execution finished in 0.07 seconds: : 192 row [00:00, 1.82k row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_13 execution finished in 0.07 seconds: : 192 row [00:00, 1.82k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.82k row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.82k row/s][A
-                                                                                                                                                                         [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.81k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-49.373472)
-[36m(RayTrainWorker pid=1964263)[0m Reporting training result 14: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-49.373472), metrics={'train_loss': 0.06862555257976055, 'epoch': 13, 'test_loss': 0.6742105949670076, 'test_accuracy': 0.84375, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.06862555257976055, 'epoch': 13, 'test_loss': 0.6742105949670076, 'test_accuracy': 0.84375, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_14 execution finished in 0.41 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_14 execution finished in 0.41 seconds: : 576 row [00:00, 1.40k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_14 execution finished in 0.41 seconds: : 576 row [00:00, 1.40k row/s]                                                                                                        
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_14 execution finished in 0.41 seconds: : 576 row [00:00, 1.40k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_14 execution finished in 0.07 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_14 execution finished in 0.07 seconds: : 192 row [00:00, 1.10M row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_14 execution finished in 0.07 seconds: : 192 row [00:00, 716k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 575k row/s][A
-                                                                                                                                                                        [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 470k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-51.392405)
-[36m(RayTrainWorker pid=1964263)[0m Reporting training result 15: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-51.392405), metrics={'train_loss': 0.051542036028371915, 'epoch': 14, 'test_loss': 1.7433596849441528, 'test_accuracy': 0.6666666666666666, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.051542036028371915, 'epoch': 14, 'test_loss': 1.7433596849441528, 'test_accuracy': 0.6666666666666666, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_15 execution finished in 0.43 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_15 execution finished in 0.43 seconds: : 576 row [00:00, 1.12k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_15 execution finished in 0.43 seconds: : 576 row [00:00, 1.12k row/s]                                                                                                        
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_15 execution finished in 0.43 seconds: : 576 row [00:00, 1.12k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.12k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.12k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.12k row/s]
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_15 execution finished in 0.08 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_15 execution finished in 0.08 seconds: : 192 row [00:00, 1.83k row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_15 execution finished in 0.08 seconds: : 192 row [00:00, 1.83k row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_15 execution finished in 0.08 seconds: : 192 row [00:00, 1.83k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.83k row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.83k row/s][A
-                                                                                                                                                                         [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.83k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-53.429121)
-[36m(RayTrainWorker pid=1964263)[0m Reporting training result 16: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-53.429121), metrics={'train_loss': 0.03311465515030755, 'epoch': 15, 'test_loss': 0.9950648690573871, 'test_accuracy': 0.859375, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.03311465515030755, 'epoch': 15, 'test_loss': 0.9950648690573871, 'test_accuracy': 0.859375, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[36m(SplitCoordinator pid=1964421)[0m Registered dataset logger for dataset test_12_15[32m [repeated 6x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m Starting execution of Dataset test_12_15. Full logs are in /tmp/ray/session_2025-11-19_20-04-57_384908_1954815/logs/ray-data[32m [repeated 6x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m Execution plan of Dataset test_12_15: InputDataBuffer[Input] -> OutputSplitter[split(1, equal=True)][32m [repeated 6x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m ✔️  Dataset test_12_15 execution finished in 0.08 seconds[32m [repeated 6x across cluster][0m
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_16 execution finished in 0.41 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_16 execution finished in 0.41 seconds: : 576 row [00:00, 1.40k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_16 execution finished in 0.41 seconds: : 576 row [00:00, 1.40k row/s]                                                                                                        
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_16 execution finished in 0.41 seconds: : 576 row [00:00, 1.40k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s]
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_16 execution finished in 0.08 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_16 execution finished in 0.08 seconds: : 192 row [00:00, 66.1k row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_16 execution finished in 0.08 seconds: : 192 row [00:00, 59.3k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 56.0k row/s][A
-                                                                                                                                                                         [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 53.7k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-55.420402)
-[36m(RayTrainWorker pid=1964263)[0m Reporting training result 17: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-55.420402), metrics={'train_loss': 0.09571326420538956, 'epoch': 16, 'test_loss': 0.24289590617020926, 'test_accuracy': 0.875, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.09571326420538956, 'epoch': 16, 'test_loss': 0.24289590617020926, 'test_accuracy': 0.875, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_17 execution finished in 0.41 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_17 execution finished in 0.41 seconds: : 576 row [00:00, 1.40k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_17 execution finished in 0.41 seconds: : 576 row [00:00, 1.40k row/s]                                                                                                        
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_17 execution finished in 0.41 seconds: : 576 row [00:00, 1.40k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s]
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_17 execution finished in 0.08 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_17 execution finished in 0.08 seconds: : 192 row [00:00, 1.82k row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_17 execution finished in 0.08 seconds: : 192 row [00:00, 1.82k row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_17 execution finished in 0.08 seconds: : 192 row [00:00, 1.82k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.82k row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.82k row/s][A
-                                                                                                                                                                         [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.81k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-57.432013)
-[36m(RayTrainWorker pid=1964263)[0m Reporting training result 18: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-57.432013), metrics={'train_loss': 0.03709215194814735, 'epoch': 17, 'test_loss': 0.14904770262364764, 'test_accuracy': 0.9479166666666666, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.03709215194814735, 'epoch': 17, 'test_loss': 0.14904770262364764, 'test_accuracy': 0.9479166666666666, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_18 execution finished in 0.42 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_18 execution finished in 0.42 seconds: : 576 row [00:00, 1.39k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_18 execution finished in 0.42 seconds: : 576 row [00:00, 1.39k row/s]                                                                                                        
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_18 execution finished in 0.42 seconds: : 576 row [00:00, 1.39k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.39k row/s]
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_18 execution finished in 0.08 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_18 execution finished in 0.08 seconds: : 192 row [00:00, 1.81k row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_18 execution finished in 0.08 seconds: : 192 row [00:00, 1.81k row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_18 execution finished in 0.08 seconds: : 192 row [00:00, 1.81k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.81k row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.81k row/s][A
-                                                                                                                                                                         [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.81k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-59.457510)
-[36m(RayTrainWorker pid=1964263)[0m Reporting training result 19: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-05-59.457510), metrics={'train_loss': 0.012288457403580347, 'epoch': 18, 'test_loss': 0.16292257251188857, 'test_accuracy': 0.953125, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.012288457403580347, 'epoch': 18, 'test_loss': 0.16292257251188857, 'test_accuracy': 0.953125, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[36m(SplitCoordinator pid=1964421)[0m Registered dataset logger for dataset test_12_18[32m [repeated 6x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m Starting execution of Dataset test_12_18. Full logs are in /tmp/ray/session_2025-11-19_20-04-57_384908_1954815/logs/ray-data[32m [repeated 6x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m Execution plan of Dataset test_12_18: InputDataBuffer[Input] -> OutputSplitter[split(1, equal=True)][32m [repeated 6x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m ✔️  Dataset test_12_18 execution finished in 0.08 seconds[32m [repeated 6x across cluster][0m
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964422) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_19 execution finished in 0.42 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_19 execution finished in 0.42 seconds: : 576 row [00:00, 1.40k row/s][2m[36m(pid=1964422) [0m✔️  Dataset train_10_19 execution finished in 0.42 seconds: : 576 row [00:00, 1.40k row/s]                                                                                                        
-                                                                 [A[2m[36m(pid=1964422) [0m✔️  Dataset train_10_19 execution finished in 0.42 seconds: : 576 row [00:00, 1.40k row/s]
-
-[2m[36m(pid=1964422) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s][A
-                                                                                                                                                                          [A[2m[36m(pid=1964422) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 108.0MB object store; [all objects local]: : 576 row [00:00, 1.40k row/s]
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A                                                  
-                                                                 [A[36m(RayTrainWorker pid=1964263)[0m Exiting prefetcher's background thread
-[2m[36m(pid=1964421) [0mRunning 0: 0.00 row [00:00, ? row/s]
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_19 execution finished in 0.08 seconds: : 0.00 row [00:00, ? row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_19 execution finished in 0.08 seconds: : 192 row [00:00, 1.81k row/s][2m[36m(pid=1964421) [0m✔️  Dataset test_12_19 execution finished in 0.08 seconds: : 192 row [00:00, 1.81k row/s]                                                                                                       
-                                                                 [A[2m[36m(pid=1964421) [0m✔️  Dataset test_12_19 execution finished in 0.08 seconds: : 192 row [00:00, 1.81k row/s]
-
-[2m[36m(pid=1964421) [0m- split(1, equal=True) 1: 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 0.00 row [00:00, ? row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.81k row/s][A
-[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.81k row/s][A
-                                                                                                                                                                         [A[2m[36m(pid=1964421) [0m- split(1, equal=True): Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 36.0MB object store; [all objects local]: : 192 row [00:00, 1.80k row/s]
-[36m(RayTrainWorker pid=1964263)[0m Checkpoint successfully created at: Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-06-01.461728)
-[36m(RayTrainWorker pid=1964263)[0m Reporting training result 20: TrainingReport(checkpoint=Checkpoint(filesystem=local, path=/home/farzangh/ray/nfs-ray/local-storage/storage/checkpoint_2025-11-19_20-06-01.461728), metrics={'train_loss': 0.014942870164910952, 'epoch': 19, 'test_loss': 0.17793735153827583, 'test_accuracy': 0.9479166666666666, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}, validation_spec=None)
-[36m(RayTrainWorker pid=1964263)[0m {'train_loss': 0.014942870164910952, 'epoch': 19, 'test_loss': 0.17793735153827583, 'test_accuracy': 0.9479166666666666, 'lr': 0.0005, 'batch_size': 16, 'num_workers': 1, 'use_gpu': True, 'image number': 16}
-[36m(SplitCoordinator pid=1964421)[0m Registered dataset logger for dataset test_12_19[32m [repeated 2x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m Starting execution of Dataset test_12_19. Full logs are in /tmp/ray/session_2025-11-19_20-04-57_384908_1954815/logs/ray-data[32m [repeated 2x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m Execution plan of Dataset test_12_19: InputDataBuffer[Input] -> OutputSplitter[split(1, equal=True)][32m [repeated 2x across cluster][0m
-[36m(SplitCoordinator pid=1964421)[0m ✔️  Dataset test_12_19 execution finished in 0.08 seconds[32m [repeated 2x across cluster][0m

@@ -1,461 +1,0 @@
-2025-11-19 19:57:46,967	INFO worker.py:2003 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:8265 [39m[22m
-/home/farzangh/.local/lib/python3.13/site-packages/ray/_private/worker.py:2051: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
-  warnings.warn(
-2025-11-19 19:57:48,048	INFO streaming_executor.py:85 -- A new progress UI is available. To enable, set `ray.data.DataContext.get_current().enable_rich_progress_bars = True`.
-2025-11-19 19:57:48,048	INFO logging.py:397 -- Registered dataset logger for dataset dataset_7_0
-2025-11-19 19:57:48,062	INFO streaming_executor.py:170 -- Starting execution of Dataset dataset_7_0. Full logs are in /tmp/ray/session_2025-11-19_19-57-44_922357_1859230/logs/ray-data
-2025-11-19 19:57:48,062	INFO streaming_executor.py:171 -- Execution plan of Dataset dataset_7_0: InputDataBuffer[Input] -> AllToAllOperator[ReadImage->Map(transform_image)->Map(parse_filename)->Map(add_label)->Map(convert_to_torch)->Map(filter_numerical_columns)->RandomShuffle] -> TaskPoolMapOperator[Project] -> AggregateNumRows[AggregateNumRows]
-Running 0:   0%|          | 0.00/1.00 [00:00<?, ? row/s]2025-11-19 19:57:48,167	WARNING progress_bar.py:233 -- Truncating long operator name to 100 characters. To disable this behavior, set `ray.data.DataContext.get_current().DEFAULT_ENABLE_PROGRESS_BAR_NAME_TRUNCATION = False`.
-
-- ReadImage->Map(transform_image)->Map(parse_filename)->Map(add_label)->...->RandomShuffle 1: 0.00 row [00:00, ? row/s][A
-
-Shuffle Map 2:   0%|          | 0.00/1.00 [00:00<?, ? row/s][A[A
-
-
-Shuffle Reduce 3:   0%|          | 0.00/1.00 [00:00<?, ? row/s][A[A[A
-
-
-
-- Project 4: 0.00 row [00:00, ? row/s][A[A[A[A
-
-
-
-
-- AggregateNumRows 5:   0%|          | 0.00/1.00 [00:00<?, ? row/s][A[A[A[A[A2025-11-19 19:57:48,168	WARNING resource_manager.py:134 -- ⚠️  Ray's object store is configured to use only 42.9% of available memory (69.5GiB out of 162.2GiB total). For optimal Ray Data performance, we recommend setting the object store to at least 50% of available memory. You can do this by setting the 'object_store_memory' parameter when calling ray.init() or by setting the RAY_DEFAULT_OBJECT_STORE_MEMORY_PROPORTION environment variable.
-
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:01<?, ? row/s][A[A
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:01<?, ? row/s][A[A
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:02<?, ? row/s][A[A
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:03<?, ? row/s][A[A                                                        
-                                                                                                                       [A
-
-                                                               [A[A
-
-
-                                                               [A[A[A
-
-
-
-                                      [A[A[A[A
-
-
-
-
-                                                                   [A[A[A[A[A[36m(map pid=1860162)[0m /home/farzangh/.local/lib/python3.13/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:206.)
-Running 0:   0%|          | 0.00/1.00 [00:03<?, ? row/s]
-- ReadImage->Map(transform_image)->Map(parse_filename)->Map(add_label)->...->RandomShuffle 1: 0.00 row [00:03, ? row/s][A
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:03<?, ? row/s][A[A
-
-
-Shuffle Reduce 3:   0%|          | 0.00/1.00 [00:03<?, ? row/s][A[A[A
-
-
-
-- Project 4: 0.00 row [00:03, ? row/s][A[A[A[A
-
-
-
-
-- AggregateNumRows 5:   0%|          | 0.00/1.00 [00:03<?, ? row/s][A[A[A[A[A                                                        
-                                                                                                                       [A
-
-                                                               [A[A
-
-
-                                                               [A[A[A
-
-
-
-                                      [A[A[A[A
-
-
-
-
-                                                                   [A[A[A[A[A[36m(map pid=1860162)[0m   img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
-Running 0:   0%|          | 0.00/1.00 [00:03<?, ? row/s]
-- ReadImage->Map(transform_image)->Map(parse_filename)->Map(add_label)->...->RandomShuffle 1: 0.00 row [00:03, ? row/s][A
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:03<?, ? row/s][A[A
-
-
-Shuffle Reduce 3:   0%|          | 0.00/1.00 [00:03<?, ? row/s][A[A[A
-
-
-
-- Project 4: 0.00 row [00:03, ? row/s][A[A[A[A
-
-
-
-
-- AggregateNumRows 5:   0%|          | 0.00/1.00 [00:03<?, ? row/s][A[A[A[A[A
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:04<?, ? row/s][A[A
-
-  *- Shuffle Map:   0%|          | 0.00/4.00 [00:05<?, ? row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 4.00/4.00 [00:05<00:00, 1.29s/ row][A[A
-
-  *- Shuffle Map: 100%|██████████| 4.00/4.00 [00:05<00:00, 1.29s/ row][A[A
-
-  *- Shuffle Map:   2%|▏         | 4.00/224 [00:06<04:42, 1.29s/ row] [A[A
-
-  *- Shuffle Map: 100%|██████████| 224/224 [00:06<00:00, 47.9 row/s] [A[A
-
-  *- Shuffle Map: 100%|██████████| 224/224 [00:06<00:00, 47.9 row/s][A[A
-
-  *- Shuffle Map:  81%|████████  | 224/276 [00:07<00:01, 47.9 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 276/276 [00:07<00:00, 48.6 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 276/276 [00:07<00:00, 48.6 row/s][A[A
-
-  *- Shuffle Map:  59%|█████▉    | 276/468 [00:08<00:03, 48.6 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 468/468 [00:08<00:00, 83.6 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 468/468 [00:08<00:00, 83.6 row/s][A[A
-
-  *- Shuffle Map:  85%|████████▍ | 468/552 [00:09<00:01, 83.6 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 552/552 [00:09<00:00, 83.1 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 552/552 [00:09<00:00, 83.1 row/s][A[A
-
-
-  *- Shuffle Reduce:   0%|          | 0.00/1.00 [00:10<?, ? row/s][A[A[A
-
-
-  *- Shuffle Reduce:   0%|          | 0.00/768 [00:10<?, ? row/s] [A[A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:10<00:00, 74.3 row/s][A[A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:10<00:00, 74.3 row/s][A[A[A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 0 rows output: : 0.00 row [00:10, ? row/s][A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 0 rows output: : 0.00 row [00:10, ? row/s][A
-
-
-
-- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store: : 0.00 row [00:10, ? row/s][A[A[A[A
-
-
-
-- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store: : 0.00 row [00:10, ? row/s][A[A[A[A
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s][A[A[A[A[A
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s][A[A[A[A[ARunning Dataset: dataset_7_0. Active & requested resources: 0/64 CPU, 0.0B/34.8GB object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s]Running Dataset: dataset_7_0. Active & requested resources: 0/64 CPU, 0.0B/34.8GB object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s]2025-11-19 19:57:58,873	INFO streaming_executor.py:298 -- ✔️  Dataset dataset_7_0 execution finished in 10.81 seconds
-✔️  Dataset dataset_7_0 execution finished in 10.81 seconds:   0%|          | 0.00/1.00 [00:10<?, ? row/s]                                   ✔️  Dataset dataset_7_0 execution finished in 10.81 seconds: 100%|██████████| 1.00/1.00 [00:10<00:00, 10.7s/ row]✔️  Dataset dataset_7_0 execution finished in 10.81 seconds: 100%|██████████| 1.00/1.00 [00:10<00:00, 10.7s/ row]                                                                                                                 
-                                                                                                                                                         [A
-
-                                                                    [A[A
-
-
-                                                                       [A[A[A
-
-
-
-                                                                                                                    [A[A[A[A
-
-
-
-
-                                                                                                                                               [A[A[A[A[A✔️  Dataset dataset_7_0 execution finished in 10.81 seconds: 100%|██████████| 1.00/1.00 [00:10<00:00, 10.7s/ row]
-
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 0 rows output: : 0.00 row [00:10, ? row/s][A
-
-  *- Shuffle Map: 100%|██████████| 552/552 [00:10<00:00, 83.1 row/s][A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:10<00:00, 74.3 row/s][A[A[A
-
-
-
-- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store: : 0.00 row [00:10, ? row/s][A[A[A[A
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s][A[A[A[A[A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 768 rows output: : 0.00 row [00:10, ? row/s][A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 768 rows output:   0%|          | 0.00/768 [00:10<?, ? row/s][A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 768 rows output: 100%|██████████| 768/768 [00:10<00:00, 71.7 row/s][A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 768 rows output: 100%|██████████| 768/768 [00:10<00:00, 71.7 row/s][A
-                                                                                                                                                                                  [A
-
-                                                                    [A[A
-
-
-                                                                       [A[A[A
-
-
-
-                                                                                                                    [A[A[A[A
-
-
-
-
-                                                                                                                                               [A[A[A[A[A- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 768 rows output: 100%|██████████| 768/768 [00:10<00:00, 71.7 row/s]
-
-
-  *- Shuffle Map: 100%|██████████| 552/552 [00:10<00:00, 83.1 row/s][A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:10<00:00, 74.3 row/s][A[A[A
-
-
-
-- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store: : 0.00 row [00:10, ? row/s][A[A[A[A
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s][A[A[A[A[A
-
-  *- Shuffle Map:  72%|███████▏  | 552/768 [00:10<00:02, 83.1 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 768/768 [00:10<00:00, 107 row/s] [A[A
-
-  *- Shuffle Map: 100%|██████████| 768/768 [00:10<00:00, 107 row/s][A[A
-
-                                                                   [A[A
-
-
-                                                                       [A[A[A
-
-
-
-                                                                                                                    [A[A[A[A
-
-
-
-
-                                                                                                                                               [A[A[A[A[A  *- Shuffle Map: 100%|██████████| 768/768 [00:10<00:00, 71.7 row/s]
-
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:10<00:00, 74.3 row/s][A[A[A
-
-
-
-- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store: : 0.00 row [00:10, ? row/s][A[A[A[A
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s][A[A[A[A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:10<00:00, 74.3 row/s][A[A[A
-
-
-                                                                       [A[A[A
-
-
-
-                                                                                                                    [A[A[A[A
-
-
-
-
-                                                                                                                                               [A[A[A[A[A  *- Shuffle Reduce: 100%|██████████| 768/768 [00:10<00:00, 71.7 row/s]
-
-
-
-
-- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store: : 0.00 row [00:10, ? row/s][A[A[A[A
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s][A[A[A[A[A
-
-
-
-- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store:   0%|          | 0.00/768 [00:10<?, ? row/s][A[A[A[A
-
-
-
-- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store: 100%|██████████| 768/768 [00:10<00:00, 71.7 row/s][A[A[A[A
-
-
-
-- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store: 100%|██████████| 768/768 [00:10<00:00, 71.7 row/s][A[A[A[A
-
-
-
-                                                                                                                                           [A[A[A[A
-
-
-
-
-                                                                                                                                               [A[A[A[A[A- Project: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store: 100%|██████████| 768/768 [00:10<00:00, 71.7 row/s]
-
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s][A[A[A[A[A
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 8.0B object store:   0%|          | 0.00/1.00 [00:10<?, ? row/s][A[A[A[A[A
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 8.0B object store: 100%|██████████| 1.00/1.00 [00:10<00:00, 10.7s/ row][A[A[A[A[A
-
-
-
-
-- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 8.0B object store: 100%|██████████| 1.00/1.00 [00:10<00:00, 10.7s/ row][A[A[A[A[A
-
-
-
-
-                                                                                                                                                      [A[A[A[A[A- AggregateNumRows: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 8.0B object store: 100%|██████████| 1.00/1.00 [00:10<00:00, 10.7s/ row]
-2025-11-19 19:57:58,878	INFO util.py:257 -- Exiting prefetcher's background thread
-2025-11-19 19:57:58,879	INFO logging.py:397 -- Registered dataset logger for dataset dataset_6_0
-2025-11-19 19:57:58,885	INFO streaming_executor.py:170 -- Starting execution of Dataset dataset_6_0. Full logs are in /tmp/ray/session_2025-11-19_19-57-44_922357_1859230/logs/ray-data
-2025-11-19 19:57:58,885	INFO streaming_executor.py:171 -- Execution plan of Dataset dataset_6_0: InputDataBuffer[Input] -> AllToAllOperator[ReadImage->Map(transform_image)->Map(parse_filename)->Map(add_label)->Map(convert_to_torch)->Map(filter_numerical_columns)->RandomShuffle]
-Running 0: 0.00 row [00:00, ? row/s]
-- ReadImage->Map(transform_image)->Map(parse_filename)->Map(add_label)->...->RandomShuffle 1: 0.00 row [00:00, ? row/s][A
-
-Shuffle Map 2:   0%|          | 0.00/1.00 [00:00<?, ? row/s][A[A
-
-
-Shuffle Reduce 3:   0%|          | 0.00/1.00 [00:00<?, ? row/s][A[A[A
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:01<?, ? row/s][A[A
-
-  *- Shuffle Map:   0%|          | 0.00/1.00 [00:01<?, ? row/s][A[A
-
-  *- Shuffle Map:   0%|          | 0.00/160 [00:02<?, ? row/s] [A[A
-
-  *- Shuffle Map: 100%|██████████| 160/160 [00:02<00:00, 73.2 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 160/160 [00:02<00:00, 73.2 row/s][A[A
-
-  *- Shuffle Map:  62%|██████▎   | 160/256 [00:03<00:01, 73.2 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 256/256 [00:03<00:00, 81.2 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 256/256 [00:03<00:00, 81.2 row/s][A[A
-
-  *- Shuffle Map:  60%|█████▉    | 256/428 [00:04<00:02, 81.2 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 428/428 [00:04<00:00, 113 row/s] [A[A
-
-  *- Shuffle Map: 100%|██████████| 428/428 [00:04<00:00, 113 row/s][A[A
-
-  *- Shuffle Map:  84%|████████▎ | 428/512 [00:05<00:00, 113 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 512/512 [00:05<00:00, 102 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 512/512 [00:05<00:00, 102 row/s][A[A
-
-
-  *- Shuffle Reduce:   0%|          | 0.00/1.00 [00:06<?, ? row/s][A[A[A
-
-
-  *- Shuffle Reduce:   0%|          | 0.00/768 [00:06<?, ? row/s] [A[A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:06<00:00, 115 row/s][A[A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:06<00:00, 115 row/s][A[A[A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 0 rows output: : 0.00 row [00:06, ? row/s][A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 0 rows output: : 0.00 row [00:06, ? row/s][ARunning Dataset: dataset_6_0. Active & requested resources: 0/64 CPU, 0.0B/34.8GB object store: : 0.00 row [00:06, ? row/s]Running Dataset: dataset_6_0. Active & requested resources: 0/64 CPU, 0.0B/34.8GB object store: : 0.00 row [00:06, ? row/s]2025-11-19 19:58:05,672	INFO streaming_executor.py:298 -- ✔️  Dataset dataset_6_0 execution finished in 6.79 seconds
-✔️  Dataset dataset_6_0 execution finished in 6.79 seconds: : 0.00 row [00:06, ? row/s]                                    ✔️  Dataset dataset_6_0 execution finished in 6.79 seconds:   0%|          | 0.00/768 [00:06<?, ? row/s]✔️  Dataset dataset_6_0 execution finished in 6.79 seconds: 100%|██████████| 768/768 [00:06<00:00, 115 row/s]✔️  Dataset dataset_6_0 execution finished in 6.79 seconds: 100%|██████████| 768/768 [00:06<00:00, 115 row/s]                                                                                                             
-                                                                                                                                                         [A
-
-                                                                   [A[A
-
-
-                                                                      [A[A[A✔️  Dataset dataset_6_0 execution finished in 6.79 seconds: 100%|██████████| 768/768 [00:06<00:00, 115 row/s]
-
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 0.0B object store; 0 rows output: : 0.00 row [00:06, ? row/s][A
-
-  *- Shuffle Map: 100%|██████████| 512/512 [00:06<00:00, 102 row/s][A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:06<00:00, 115 row/s][A[A[A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 144.0MB object store; 768 rows output: : 0.00 row [00:06, ? row/s][A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 144.0MB object store; 768 rows output:   0%|          | 0.00/768 [00:06<?, ? row/s][A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 144.0MB object store; 768 rows output: 100%|██████████| 768/768 [00:06<00:00, 115 row/s][A
-- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 144.0MB object store; 768 rows output: 100%|██████████| 768/768 [00:06<00:00, 115 row/s][A
-                                                                                                                                                                                    [A
-
-                                                                   [A[A
-
-
-                                                                      [A[A[A- ReadImage->...->RandomShuffle: Tasks: 0; Actors: 0; Queued blocks: 0; Resources: 0.0 CPU, 144.0MB object store; 768 rows output: 100%|██████████| 768/768 [00:06<00:00, 115 row/s]
-
-
-  *- Shuffle Map: 100%|██████████| 512/512 [00:06<00:00, 102 row/s][A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:06<00:00, 115 row/s][A[A[A
-
-  *- Shuffle Map:  67%|██████▋   | 512/768 [00:06<00:02, 102 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 768/768 [00:06<00:00, 134 row/s][A[A
-
-  *- Shuffle Map: 100%|██████████| 768/768 [00:06<00:00, 134 row/s][A[A
-
-                                                                   [A[A
-
-
-                                                                      [A[A[A  *- Shuffle Map: 100%|██████████| 768/768 [00:06<00:00, 115 row/s]
-
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:06<00:00, 115 row/s][A[A[A
-
-
-  *- Shuffle Reduce: 100%|██████████| 768/768 [00:06<00:00, 115 row/s][A[A[A
-
-
-                                                                      [A[A[A  *- Shuffle Reduce: 100%|██████████| 768/768 [00:06<00:00, 115 row/s]
-Traceback (most recent call last):
-  File "/home/farzangh/ray/nfs-ray/ray-train-data/train-test.py", line 300, in <module>
-    trainer = TorchTrainer(
-        train_loop_per_worker = train_func,
-    ...<10 lines>...
-        #),
-    )
-  File "/home/farzangh/.local/lib/python3.13/site-packages/ray/train/v2/torch/torch_trainer.py", line 195, in __init__
-    super(TorchTrainer, self).__init__(
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
-        train_loop_per_worker=train_loop_per_worker,
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<7 lines>...
-        metadata=metadata,
-        ^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/home/farzangh/.local/lib/python3.13/site-packages/ray/train/v2/api/data_parallel_trainer.py", line 111, in __init__
-    self._validate_configs()
-    ~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/home/farzangh/.local/lib/python3.13/site-packages/ray/train/v2/api/data_parallel_trainer.py", line 137, in _validate_configs
-    raise ValueError(
-    ...<4 lines>...
-    )
-ValueError: Invalid `ScalingConfig` type: <class 'ray.air.config.ScalingConfig'>. Use `ray.train.ScalingConfig` instead. See this issue for more context: https://github.com/ray-project/ray/issues/49454
-[36m(map pid=1864085)[0m /home/farzangh/.local/lib/python3.13/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:206.)[32m [repeated 63x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
-[36m(map pid=1864085)[0m   img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()[32m [repeated 63x across cluster][0m
